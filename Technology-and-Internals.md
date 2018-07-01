@@ -84,7 +84,8 @@ The comparison against the length before the actual nested ladder gives addition
 A downside of the nested if ladder approach is that each individual character is compared even though, e.g. Hello has no shared characters with any other member name.
 The most recent versions use variation of the automata approach in **Utf8Json**.
 Instead of grouping by single characters, we now group by the longest common starting substring and only then a nested if ladder is created.
-Example: Hello_World and Hello_Universe is now grouped by Hello_
+
+* Example: Hello_World and Hello_Universe is now grouped by Hello_
 
 Instead of string comparing the grouping, an integer based key is created and compared, this integer key is just the Utf8/Unicode value converted to integer (https://github.com/Tornhoof/SpanJson/blob/master/SpanJson/Helpers/MemberComparisonBuilder.cs), this can be done very quickly via ``Unsafe.ReadUnaligned`` at runtime.
 ```csharp
