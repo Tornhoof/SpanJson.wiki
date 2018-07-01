@@ -1,5 +1,5 @@
 # Reader/Writer
-[JsonReader<>](https://github.com/Tornhoof/SpanJson/blob/master/SpanJson/JsonReader.cs) and [JsonWriter<>](https://github.com/Tornhoof/SpanJson/blob/master/SpanJson/JsonWriter.cs) are the basic types for reading/writing data, both work on arrays of the underlying symbol type (byte for UTF8 and char for UTF16). Both types are ref structs to be able have a  ``Span`` field for the data.
+[JsonReader<>](https://github.com/Tornhoof/SpanJson/blob/master/SpanJson/JsonReader.cs) and [JsonWriter<>](https://github.com/Tornhoof/SpanJson/blob/master/SpanJson/JsonWriter.cs) are the basic types for reading/writing data, both work on arrays of the underlying symbol type (byte for UTF8 and char for UTF16). Both types are ref structs to be able to have a  ``Span`` field for the data.
 Both types are marked partial and the actual implementations of the individual Read/Write methods are in:
 1. https://github.com/Tornhoof/SpanJson/blob/master/SpanJson/JsonWriter.Utf16.cs
 2. https://github.com/Tornhoof/SpanJson/blob/master/SpanJson/JsonWriter.Utf8.cs
