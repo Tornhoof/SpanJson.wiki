@@ -39,10 +39,10 @@ The individual resolvers are necessary to allow for different behaviour during s
 
 # Member Name logic
 Finding the appropriate member during deserialization is a complex problem. SpanJson went through three different iterations for this:
-## Naive approach ##
+## 1. Naive approach ##
 Compare the Json's attribute name with each member name for each iteration, this is extremly slow as the order of the attributes is probably not the same as in the source code, as already assigned member names are recompared for each iteration. This can be O(n²) complexity, with n being the member count.
 
-## Nested If approach ##
+## 2. Nested If approach ##
 This approach is similar to the one used in **Jil**.
 Optimized if statement ladddersfor the individual characters/bytes of the member names are generated, e.g. if two members start with the same letter they are grouped under the first letter together and then evaluated.
 ```csharp
@@ -80,7 +80,7 @@ if(attributeNameLength = 5 && attributeName[0] = 'H')
 ```
 The comparison against the length before the actual nested ladder gives additional performance.
 
-## Comparison against integers ##
+## 3. Comparison against integers ##
 A downside of the nested if ladder approach is that each individual character is compared even though, e.g. Hello has no shared characters with any other member name.
 The most recent versions use variation of the automata approach in **Utf8Json**.
 Instead of grouping by single characters, we now group by the longest common starting substring and only then a nested if ladder is created.
