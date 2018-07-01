@@ -6,7 +6,7 @@ Both types are marked partial and the actual implementations of the individual R
 3. https://github.com/Tornhoof/SpanJson/blob/master/SpanJson/JsonReader.Utf16.cs
 4. https://github.com/Tornhoof/SpanJson/blob/master/SpanJson/JsonReader.Utf8.cs
 
-The respective Read/Write are mostly using ``Utf8Formatter/Utf8Parser`` and/or the ``<type>.TryParse/TryFormat`` API from .NET Core 2.1.
+The respective Read/Write implementations are mostly using ``Utf8Formatter/Utf8Parser`` and/or the ``<type>.TryParse/TryFormat`` API from .NET Core 2.1.
 
 # Formatters
 ## BCL Types
