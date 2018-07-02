@@ -82,7 +82,7 @@ The comparison against the length before the actual nested ladder gives addition
 
 ## 3. Comparison against integers ##
 A downside of the nested if ladder approach is that each individual character is compared even though, e.g. Hello has no shared characters with any other member name.
-The most recent versions use variation of the automata approach in **Utf8Json**.
+The most recent versions use a variation of the automata approach in **Utf8Json**.
 Instead of grouping by single characters, we now group by the longest common starting substring and only then a nested if ladder is created.
 
 * Example: Hello_World and Hello_Universe are now grouped by Hello_
