@@ -7,7 +7,7 @@ This is an ongoing collection of ideas on how to make SpanJson async:
 - byref types like JsonReader/JsonWriter can't be used in async methods
 - Expression Trees don't support async await
 - Strings, Lists have dynamic length and might require multiple flushes / multiple reads
-- Strings will require resizing of the read buffer, so all parts of the string fit into memory.
+- Strings might require resizing of the read buffer, so all parts of the string fit into memory.
 
 ## Experiments ##
 I used listformatter as an example on how to make the library async as lists have a dynamic length and might require flushing the buffer multiple times.
