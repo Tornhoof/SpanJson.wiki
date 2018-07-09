@@ -160,4 +160,4 @@ private int WriteElementSync(AsyncWriter<TSymbol> asyncWriter, T value, int next
 The above version requires a copy of the jsonwriter/reader logic for all structural elements and probably a few other elements too (e.g. string).
 
 **Performance**
-This concept is already 25% slower for the synchronous version, and again 25% slower for the asynchronous flush.
+This concept is already ~25-50% slower for the synchronous version, the async version is close to twice as slow.
