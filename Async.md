@@ -11,7 +11,7 @@ This is an ongoing collection of ideas on how to make SpanJson async.
 
 ## Experiments ##
 I used ListFormatter as an example on how to make the library async as lists have a dynamic length and might require flushing the buffer multiple times.
-### Using JsonWriter sync and flushing async ###
+### 1. Using JsonWriter sync and flushing async ###
 
 ```csharp
 /// <summary>
@@ -52,7 +52,7 @@ public ValueTask SerializeAsync(AsyncWriter<TSymbol> asyncWriter, TList value, i
                 else
                 {
                     // It's async, we need to call the async wrapper method and continue from there
-                    // this stackoverflows for larget sizes
+                    // this stackoverflows for large sizes
                     return SerializeArrayElementsAsync(asyncWriter, task, value, i + 1, nextNestingLimit, cancellationToken);
                 }
             }
