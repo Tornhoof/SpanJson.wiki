@@ -1,4 +1,4 @@
-This is an ongoing collection of ideas on how to make SpanJson async:
+This is an ongoing collection of ideas on how to make SpanJson async.
 
 ## Requirements ## 
 - Not one large buffer for reading/writing, instead async reading/writing in one or smaller buffers and 
@@ -10,7 +10,7 @@ This is an ongoing collection of ideas on how to make SpanJson async:
 - Strings might require resizing of the read buffer, so all parts of the string fit into memory.
 
 ## Experiments ##
-I used listformatter as an example on how to make the library async as lists have a dynamic length and might require flushing the buffer multiple times.
+I used ListFormatter as an example on how to make the library async as lists have a dynamic length and might require flushing the buffer multiple times.
 ### Using JsonWriter sync and flushing async ###
 
 ```csharp
@@ -119,9 +119,6 @@ This version circumvents the StackOverflow by not doing recursive calls, but ins
 ```csharp
 /// <summary>
 /// Writes the list elements
-/// Idea:
-/// - Write everything synchronously until our buffer is full (enough)
-/// - Flush it and either continue synchronously, if the flush is completed already, or asynchronously with the remaining elements
 /// </summary>
 public async ValueTask SerializeAsync(AsyncWriter<TSymbol> asyncWriter, TList value, int nestingLimit, CancellationToken cancellationToken = default)
 {
