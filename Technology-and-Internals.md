@@ -25,6 +25,9 @@ The [ComplexFormatter](https://github.com/Tornhoof/SpanJson/blob/master/SpanJson
 The serialization part is straight forward, it writes the object braces and then for each member (field or property) writes the name (already optimized to include double quotes and the separator ':') and then invokes the appropriate serializer for the member type.
 If the type-to-be-serialized is not sealed or a struct a runtime check is done against the actual type of the value supplied and the runtime formatter is invoked if the type is e.g. a derived one and not the member type anymore.
 
+## Attribute Name writing on UTF8 ##
+Instead of referencing an utf8 byte array to write the attribute name, the bytes are instead converted to unsigned integers (ulong, uint, ushort, byte) and written directly, up to a name length of 32. This algorithm is similar to the Name reading algorithm below (3. Comparison against integers). The algorithm not used for UTF16 as the name length would be at most 16 characters and actually even less as ``ExpressionTree.Constant`` for strings is apparently quite a bit more efficient than for arrays.
+
 ### Deserialization
 The deserialization part is quite complex as it needs to support both constructor based and normal member assignment based activation of results.
 It's a loop and each iteration reads the Json's attribute name (the member name) and tries to find the appropriate member in the result type to deserialize the value, see Member Name logic below for details. 
