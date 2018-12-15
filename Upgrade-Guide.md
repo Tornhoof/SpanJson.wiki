@@ -1,5 +1,5 @@
 # Introduction
-Breaking changes might happen between major versions. This guide should ease possible upgrading problems
+Breaking changes might happen between major versions. This guide should ease possible upgrading problems.
 
 ## 1.x to 2.x
 - SpanJson is now strong-named.
