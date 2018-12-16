@@ -7,4 +7,4 @@ Deserialization is a bit more complicated:
 
 Deserialization of types implementing ``IEnumerable<T>`` is supported as long they have a public constructor with a single ``IEnumerable<T>`` parameter.
 
-``Stack<T>`` and ``ConcurrentStack<T>`` is not supported as it would require reversing the input prior to creating the type for deserialization.
+``Stack<T>`` and ``ConcurrentStack<T>`` are not supported as it would require reversing the input prior to creating the type for deserialization.
