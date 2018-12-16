@@ -6,417 +6,517 @@
 
 
 ## Benchmarks
-As of Version 1.2.0
+As of Version 2.0:
 ``` ini
 
-BenchmarkDotNet=v0.10.14, OS=Windows 10.0.17134
-Intel Core i7-4790K CPU 4.00GHz (Haswell), 1 CPU, 8 logical and 4 physical cores
-Frequency=3906256 Hz, Resolution=255.9996 ns, Timer=TSC
-.NET Core SDK=2.1.400-preview-009063
-  [Host]     : .NET Core 2.1.1 (CoreCLR 4.6.26606.02, CoreFX 4.6.26606.05), 64bit RyuJIT
-  DefaultJob : .NET Core 2.1.1 (CoreCLR 4.6.26606.02, CoreFX 4.6.26606.05), 64bit RyuJIT
+BenchmarkDotNet=v0.11.3, OS=Windows 10.0.17763.194 (1809/October2018Update/Redstone5)
+Intel Core i9-9900K CPU 3.60GHz, 1 CPU, 16 logical and 8 physical cores
+.NET Core SDK=3.0.100-preview-009812
+  [Host]     : .NET Core 2.1.6 (CoreCLR 4.6.27019.06, CoreFX 4.6.27019.05), 64bit RyuJIT
+  Job-HARBZL : .NET Core 2.1.6 (CoreCLR 4.6.27019.06, CoreFX 4.6.27019.05), 64bit RyuJIT
 
+UnrollFactor=2  
 
 ```
-|                                                       Method |        Mean |       Error |        StdDev |      Median |  Gen 0 | Allocated |
-|------------------------------------------------------------- |------------:|------------:|--------------:|------------:|-------:|----------:|
-|                      DeserializeAccessTokenWithJilSerializer |    560.0 ns |   4.7471 ns |     4.4405 ns |    558.4 ns | 0.0811 |     344 B |
-|                 DeserializeAccessTokenWithSpanJsonSerializer |    350.8 ns |   0.3401 ns |     0.2459 ns |    350.9 ns | 0.0587 |     248 B |
-|             DeserializeAccessTokenWithSpanJsonUtf8Serializer |    409.4 ns |   0.2573 ns |     0.2407 ns |    409.5 ns | 0.0587 |     248 B |
-|                 DeserializeAccessTokenWithUtf8JsonSerializer |    728.4 ns |   4.4931 ns |     3.7520 ns |    725.7 ns | 0.0582 |     248 B |
-|                     DeserializeAccountMergeWithJilSerializer |    421.4 ns |   0.2982 ns |     0.2789 ns |    421.4 ns | 0.0343 |     144 B |
-|                DeserializeAccountMergeWithSpanJsonSerializer |    244.5 ns |   0.2507 ns |     0.2093 ns |    244.4 ns | 0.0110 |      48 B |
-|            DeserializeAccountMergeWithSpanJsonUtf8Serializer |    243.7 ns |   1.5311 ns |     1.4322 ns |    243.3 ns | 0.0110 |      48 B |
-|                DeserializeAccountMergeWithUtf8JsonSerializer |    394.9 ns |   0.3135 ns |     0.2618 ns |    394.7 ns | 0.0110 |      48 B |
-|                           DeserializeAnswerWithJilSerializer |  9,015.9 ns |  22.7570 ns |    21.2869 ns |  9,018.4 ns | 0.5951 |    2528 B |
-|                      DeserializeAnswerWithSpanJsonSerializer |  4,361.3 ns |  23.1130 ns |    19.3004 ns |  4,355.5 ns | 0.4807 |    2048 B |
-|                  DeserializeAnswerWithSpanJsonUtf8Serializer |  5,198.7 ns |  10.8135 ns |    10.1149 ns |  5,197.7 ns | 0.4807 |    2048 B |
-|                      DeserializeAnswerWithUtf8JsonSerializer |  8,471.0 ns |  30.4040 ns |    28.4399 ns |  8,476.1 ns | 0.4730 |    2048 B |
-|                       DeserializeBadgeCountWithJilSerializer |    281.2 ns |   0.2085 ns |     0.1951 ns |    281.2 ns | 0.0319 |     136 B |
-|                  DeserializeBadgeCountWithSpanJsonSerializer |    164.3 ns |   0.3469 ns |     0.2897 ns |    164.2 ns | 0.0093 |      40 B |
-|              DeserializeBadgeCountWithSpanJsonUtf8Serializer |    164.2 ns |   0.1613 ns |     0.1430 ns |    164.2 ns | 0.0093 |      40 B |
-|                  DeserializeBadgeCountWithUtf8JsonSerializer |    245.3 ns |   0.3989 ns |     0.3732 ns |    245.3 ns | 0.0091 |      40 B |
-|                            DeserializeBadgeWithJilSerializer |  1,764.9 ns |   2.2627 ns |     1.7666 ns |  1,764.0 ns | 0.1392 |     584 B |
-|                       DeserializeBadgeWithSpanJsonSerializer |    890.9 ns |   1.3422 ns |     1.2555 ns |    891.0 ns | 0.1154 |     488 B |
-|                   DeserializeBadgeWithSpanJsonUtf8Serializer |  1,097.9 ns |   2.8264 ns |     2.6438 ns |  1,095.9 ns | 0.1144 |     488 B |
-|                       DeserializeBadgeWithUtf8JsonSerializer |  1,988.5 ns |  18.0489 ns |    15.9999 ns |  1,988.7 ns | 0.1144 |     488 B |
-|                    DeserializeClosedDetailsWithJilSerializer |  2,274.0 ns |   8.0353 ns |     7.5162 ns |  2,274.9 ns | 0.1869 |     800 B |
-|               DeserializeClosedDetailsWithSpanJsonSerializer |  1,050.4 ns |   1.2001 ns |     1.1226 ns |  1,050.0 ns | 0.1659 |     704 B |
-|           DeserializeClosedDetailsWithSpanJsonUtf8Serializer |  1,366.9 ns |   4.0842 ns |     3.8204 ns |  1,367.4 ns | 0.1659 |     704 B |
-|               DeserializeClosedDetailsWithUtf8JsonSerializer |  2,153.9 ns |   4.7521 ns |     4.4451 ns |  2,154.6 ns | 0.1640 |     704 B |
-|                          DeserializeCommentWithJilSerializer |  3,282.6 ns |  15.2285 ns |    14.2447 ns |  3,286.9 ns | 0.2556 |    1080 B |
-|                     DeserializeCommentWithSpanJsonSerializer |  1,698.0 ns |  11.2892 ns |    10.5599 ns |  1,692.8 ns | 0.1869 |     792 B |
-|                 DeserializeCommentWithSpanJsonUtf8Serializer |  1,920.6 ns |   0.6511 ns |     0.5437 ns |  1,920.7 ns | 0.1869 |     792 B |
-|                     DeserializeCommentWithUtf8JsonSerializer |  3,349.1 ns |   2.9488 ns |     2.7583 ns |  3,348.0 ns | 0.1869 |     792 B |
-|                            DeserializeErrorWithJilSerializer |    314.0 ns |   0.4068 ns |     0.2942 ns |    314.1 ns | 0.0548 |     232 B |
-|                       DeserializeErrorWithSpanJsonSerializer |    181.1 ns |   0.1115 ns |     0.0988 ns |    181.1 ns | 0.0322 |     136 B |
-|                   DeserializeErrorWithSpanJsonUtf8Serializer |    259.2 ns |   0.2553 ns |     0.2388 ns |    259.0 ns | 0.0319 |     136 B |
-|                       DeserializeErrorWithUtf8JsonSerializer |    372.6 ns |   1.7452 ns |     1.5471 ns |    372.0 ns | 0.0319 |     136 B |
-|                            DeserializeEventWithJilSerializer |    561.0 ns |   0.6512 ns |     0.6092 ns |    560.8 ns | 0.0601 |     256 B |
-|                       DeserializeEventWithSpanJsonSerializer |    349.7 ns |   0.3591 ns |     0.3359 ns |    349.5 ns | 0.0377 |     160 B |
-|                   DeserializeEventWithSpanJsonUtf8Serializer |    417.1 ns |   0.4308 ns |     0.3364 ns |    417.0 ns | 0.0377 |     160 B |
-|                       DeserializeEventWithUtf8JsonSerializer |    712.9 ns |   0.8198 ns |     0.7669 ns |    712.7 ns | 0.0372 |     160 B |
-|                       DeserializeFlagOptionWithJilSerializer |  1,628.1 ns |   3.1166 ns |     2.7628 ns |  1,628.7 ns | 0.1545 |     656 B |
-|                  DeserializeFlagOptionWithSpanJsonSerializer |    825.5 ns |   4.8341 ns |     4.5218 ns |    823.1 ns | 0.1097 |     464 B |
-|              DeserializeFlagOptionWithSpanJsonUtf8Serializer |    913.2 ns |   1.8067 ns |     1.6900 ns |    912.6 ns | 0.1097 |     464 B |
-|                  DeserializeFlagOptionWithUtf8JsonSerializer |  1,630.0 ns |   1.5993 ns |     1.4960 ns |  1,629.8 ns | 0.1087 |     464 B |
-|                        DeserializeInboxItemWithJilSerializer |  4,463.2 ns |  10.4645 ns |     8.7383 ns |  4,462.8 ns | 0.4196 |    1768 B |
-|                   DeserializeInboxItemWithSpanJsonSerializer |  2,296.0 ns |   4.4763 ns |     4.1872 ns |  2,294.6 ns | 0.3967 |    1672 B |
-|               DeserializeInboxItemWithSpanJsonUtf8Serializer |  3,044.0 ns |   6.8949 ns |     6.4495 ns |  3,043.3 ns | 0.3967 |    1672 B |
-|                   DeserializeInboxItemWithUtf8JsonSerializer |  4,900.6 ns |   9.4744 ns |     8.8624 ns |  4,899.4 ns | 0.3967 |    1672 B |
-|                             DeserializeInfoWithJilSerializer |  5,752.5 ns |  22.1982 ns |    20.7642 ns |  5,750.5 ns | 0.4120 |    1744 B |
-|                        DeserializeInfoWithSpanJsonSerializer |  3,178.7 ns |   4.5711 ns |     4.2758 ns |  3,177.1 ns | 0.3891 |    1648 B |
-|                    DeserializeInfoWithSpanJsonUtf8Serializer |  3,879.4 ns |  24.3140 ns |    22.7433 ns |  3,872.8 ns | 0.3891 |    1648 B |
-|                        DeserializeInfoWithUtf8JsonSerializer |  5,969.7 ns |  16.4670 ns |    15.4032 ns |  5,975.9 ns | 0.4272 |    1816 B |
-|                    DeserializeMigrationInfoWithJilSerializer |  3,718.2 ns |   8.0111 ns |     7.1016 ns |  3,718.4 ns | 0.3700 |    1568 B |
-|               DeserializeMigrationInfoWithSpanJsonSerializer |  2,020.9 ns |   4.9969 ns |     4.6741 ns |  2,019.6 ns | 0.3471 |    1472 B |
-|           DeserializeMigrationInfoWithSpanJsonUtf8Serializer |  2,504.7 ns |   2.1218 ns |     1.9847 ns |  2,504.6 ns | 0.3471 |    1472 B |
-|               DeserializeMigrationInfoWithUtf8JsonSerializer |  4,184.8 ns |  12.9977 ns |    12.1580 ns |  4,178.0 ns | 0.3433 |    1472 B |
-|           DeserializeMobileAssociationBonusWithJilSerializer |    426.6 ns |   0.3220 ns |     0.2854 ns |    426.6 ns | 0.0472 |     200 B |
-|      DeserializeMobileAssociationBonusWithSpanJsonSerializer |    218.3 ns |   0.2336 ns |     0.2185 ns |    218.3 ns | 0.0246 |     104 B |
-|  DeserializeMobileAssociationBonusWithSpanJsonUtf8Serializer |    267.6 ns |   0.4472 ns |     0.4183 ns |    267.2 ns | 0.0243 |     104 B |
-|      DeserializeMobileAssociationBonusWithUtf8JsonSerializer |    407.8 ns |   0.6654 ns |     0.6224 ns |    407.4 ns | 0.0243 |     104 B |
-|                 DeserializeMobileBadgeAwardWithJilSerializer |    915.1 ns |   1.0125 ns |     0.9471 ns |    914.7 ns | 0.0925 |     392 B |
-|            DeserializeMobileBadgeAwardWithSpanJsonSerializer |    521.5 ns |   3.5733 ns |     3.1676 ns |    519.8 ns | 0.0696 |     296 B |
-|        DeserializeMobileBadgeAwardWithSpanJsonUtf8Serializer |    660.4 ns |   1.1104 ns |     1.0386 ns |    660.0 ns | 0.0696 |     296 B |
-|            DeserializeMobileBadgeAwardWithUtf8JsonSerializer |  1,073.3 ns |   2.9317 ns |     2.5989 ns |  1,073.0 ns | 0.0687 |     296 B |
-|              DeserializeMobileBannerAdImageWithJilSerializer |    287.0 ns |   0.1507 ns |     0.1409 ns |    287.0 ns | 0.0434 |     184 B |
-|         DeserializeMobileBannerAdImageWithSpanJsonSerializer |    173.3 ns |   0.1738 ns |     0.1626 ns |    173.3 ns | 0.0207 |      88 B |
-|     DeserializeMobileBannerAdImageWithSpanJsonUtf8Serializer |    190.9 ns |   0.1440 ns |     0.1347 ns |    190.9 ns | 0.0207 |      88 B |
-|         DeserializeMobileBannerAdImageWithUtf8JsonSerializer |    314.7 ns |   0.3854 ns |     0.3605 ns |    314.4 ns | 0.0205 |      88 B |
-|                   DeserializeMobileBannerAdWithJilSerializer |    770.3 ns |   0.5431 ns |     0.4814 ns |    770.2 ns | 0.0906 |     384 B |
-|              DeserializeMobileBannerAdWithSpanJsonSerializer |    408.4 ns |   0.3174 ns |     0.2969 ns |    408.2 ns | 0.0682 |     288 B |
-|          DeserializeMobileBannerAdWithSpanJsonUtf8Serializer |    493.0 ns |   0.5920 ns |     0.5538 ns |    492.7 ns | 0.0677 |     288 B |
-|              DeserializeMobileBannerAdWithUtf8JsonSerializer |    749.7 ns |   0.1811 ns |     0.1512 ns |    749.7 ns | 0.0677 |     288 B |
-|               DeserializeMobileCareersJobAdWithJilSerializer |    677.6 ns |   0.6477 ns |     0.6059 ns |    677.4 ns | 0.0868 |     368 B |
-|          DeserializeMobileCareersJobAdWithSpanJsonSerializer |    361.0 ns |   0.4816 ns |     0.3760 ns |    361.0 ns | 0.0644 |     272 B |
-|      DeserializeMobileCareersJobAdWithSpanJsonUtf8Serializer |    517.7 ns |   1.1995 ns |     1.1220 ns |    517.1 ns | 0.0639 |     272 B |
-|          DeserializeMobileCareersJobAdWithUtf8JsonSerializer |    825.5 ns |   1.2731 ns |     1.1908 ns |    825.5 ns | 0.0639 |     272 B |
-|          DeserializeMobileCommunityBulletinWithJilSerializer |  1,504.2 ns |   1.2158 ns |     1.1373 ns |  1,504.1 ns | 0.1392 |     584 B |
-|     DeserializeMobileCommunityBulletinWithSpanJsonSerializer |    732.1 ns |   0.1615 ns |     0.1261 ns |    732.1 ns | 0.1154 |     488 B |
-| DeserializeMobileCommunityBulletinWithSpanJsonUtf8Serializer |    895.1 ns |   1.1205 ns |     1.0481 ns |    894.8 ns | 0.1154 |     488 B |
-|     DeserializeMobileCommunityBulletinWithUtf8JsonSerializer |  1,593.3 ns |   6.7399 ns |     6.3045 ns |  1,591.7 ns | 0.1144 |     488 B |
-|                       DeserializeMobileFeedWithJilSerializer | 23,679.1 ns |  54.3354 ns |    48.1669 ns | 23,658.5 ns | 1.3428 |    5712 B |
-|                  DeserializeMobileFeedWithSpanJsonSerializer |  7,806.8 ns |  23.1872 ns |    21.6893 ns |  7,807.3 ns | 1.2207 |    5136 B |
-|              DeserializeMobileFeedWithSpanJsonUtf8Serializer |  9,368.6 ns |  32.2619 ns |    26.9402 ns |  9,364.4 ns | 1.2207 |    5136 B |
-|                  DeserializeMobileFeedWithUtf8JsonSerializer | 14,893.2 ns |  34.9874 ns |    32.7273 ns | 14,884.6 ns | 1.2207 |    5136 B |
-|                  DeserializeMobileInboxItemWithJilSerializer |  1,053.9 ns |   0.9419 ns |     0.8811 ns |  1,054.0 ns | 0.1087 |     456 B |
-|             DeserializeMobileInboxItemWithSpanJsonSerializer |    539.6 ns |   1.0399 ns |     0.9727 ns |    539.0 ns | 0.0849 |     360 B |
-|         DeserializeMobileInboxItemWithSpanJsonUtf8Serializer |    682.4 ns |   1.3188 ns |     1.1690 ns |    681.8 ns | 0.0849 |     360 B |
-|             DeserializeMobileInboxItemWithUtf8JsonSerializer |  1,154.1 ns |   3.2816 ns |     3.0696 ns |  1,153.2 ns | 0.0839 |     360 B |
-|                  DeserializeMobilePrivilegeWithJilSerializer |    875.5 ns |   0.9430 ns |     0.8820 ns |    875.3 ns | 0.0887 |     376 B |
-|             DeserializeMobilePrivilegeWithSpanJsonSerializer |    499.8 ns |   1.3702 ns |     1.2817 ns |    499.6 ns | 0.0658 |     280 B |
-|         DeserializeMobilePrivilegeWithSpanJsonUtf8Serializer |    606.0 ns |   1.2596 ns |     1.1166 ns |    605.7 ns | 0.0658 |     280 B |
-|             DeserializeMobilePrivilegeWithUtf8JsonSerializer |    972.2 ns |   3.2432 ns |     2.8750 ns |    970.6 ns | 0.0648 |     280 B |
-|                   DeserializeMobileQuestionWithJilSerializer |  1,294.8 ns |   7.1420 ns |     6.6807 ns |  1,292.0 ns | 0.1087 |     464 B |
-|              DeserializeMobileQuestionWithSpanJsonSerializer |    626.0 ns |   0.9845 ns |     0.9209 ns |    625.3 ns | 0.0868 |     368 B |
-|          DeserializeMobileQuestionWithSpanJsonUtf8Serializer |    683.3 ns |   0.2360 ns |     0.2092 ns |    683.2 ns | 0.0868 |     368 B |
-|              DeserializeMobileQuestionWithUtf8JsonSerializer |  1,179.4 ns |   0.2048 ns |     0.1710 ns |  1,179.4 ns | 0.0858 |     368 B |
-|                  DeserializeMobileRepChangeWithJilSerializer |    577.9 ns |   0.1112 ns |     0.0986 ns |    577.9 ns | 0.0734 |     312 B |
-|             DeserializeMobileRepChangeWithSpanJsonSerializer |    372.4 ns |   0.0693 ns |     0.0615 ns |    372.4 ns | 0.0515 |     216 B |
-|         DeserializeMobileRepChangeWithSpanJsonUtf8Serializer |    433.9 ns |   2.3214 ns |     2.1715 ns |    432.9 ns | 0.0515 |     216 B |
-|             DeserializeMobileRepChangeWithUtf8JsonSerializer |    698.6 ns |   0.1568 ns |     0.1224 ns |    698.6 ns | 0.0515 |     216 B |
-|               DeserializeMobileUpdateNoticeWithJilSerializer |    310.7 ns |   0.6025 ns |     0.5636 ns |    311.1 ns | 0.0548 |     232 B |
-|          DeserializeMobileUpdateNoticeWithSpanJsonSerializer |    192.3 ns |   1.4540 ns |     1.3601 ns |    191.6 ns | 0.0322 |     136 B |
-|      DeserializeMobileUpdateNoticeWithSpanJsonUtf8Serializer |    276.2 ns |   2.2124 ns |     2.0695 ns |    275.3 ns | 0.0319 |     136 B |
-|          DeserializeMobileUpdateNoticeWithUtf8JsonSerializer |    406.4 ns |   0.2137 ns |     0.1999 ns |    406.4 ns | 0.0319 |     136 B |
-|                      DeserializeNetworkUserWithJilSerializer |  1,551.6 ns |   6.6653 ns |     6.2347 ns |  1,549.4 ns | 0.0820 |     352 B |
-|                 DeserializeNetworkUserWithSpanJsonSerializer |    795.1 ns |   1.3273 ns |     1.1766 ns |    794.6 ns | 0.0601 |     256 B |
-|             DeserializeNetworkUserWithSpanJsonUtf8Serializer |    901.5 ns |   4.4525 ns |     4.1649 ns |    900.1 ns | 0.0601 |     256 B |
-|                 DeserializeNetworkUserWithUtf8JsonSerializer |  1,485.4 ns |   4.2850 ns |     3.5782 ns |  1,484.0 ns | 0.0591 |     256 B |
-|                           DeserializeNoticeWithJilSerializer |    435.9 ns |   0.2334 ns |     0.2183 ns |    435.8 ns | 0.0453 |     192 B |
-|                      DeserializeNoticeWithSpanJsonSerializer |    262.1 ns |   0.2894 ns |     0.2565 ns |    262.0 ns | 0.0224 |      96 B |
-|                  DeserializeNoticeWithSpanJsonUtf8Serializer |    318.6 ns |   0.0113 ns |     0.0088 ns |    318.6 ns | 0.0224 |      96 B |
-|                      DeserializeNoticeWithUtf8JsonSerializer |    463.5 ns |   0.3299 ns |     0.3086 ns |    463.3 ns | 0.0224 |      96 B |
-|                     DeserializeNotificationWithJilSerializer |  4,268.4 ns |  23.8260 ns |    22.2869 ns |  4,259.6 ns | 0.3891 |    1640 B |
-|                DeserializeNotificationWithSpanJsonSerializer |  2,050.6 ns |   0.6814 ns |     0.6040 ns |  2,050.8 ns | 0.3662 |    1544 B |
-|            DeserializeNotificationWithSpanJsonUtf8Serializer |  2,744.9 ns |  10.5135 ns |     9.8343 ns |  2,747.2 ns | 0.3662 |    1544 B |
-|                DeserializeNotificationWithUtf8JsonSerializer |  4,434.9 ns |  13.8449 ns |    12.9505 ns |  4,435.1 ns | 0.3662 |    1544 B |
-|                 DeserializeOriginalQuestionWithJilSerializer |    420.1 ns |   0.3351 ns |     0.3134 ns |    420.0 ns | 0.0453 |     192 B |
-|            DeserializeOriginalQuestionWithSpanJsonSerializer |    222.0 ns |   0.2454 ns |     0.2296 ns |    221.9 ns | 0.0226 |      96 B |
-|        DeserializeOriginalQuestionWithSpanJsonUtf8Serializer |    234.8 ns |   1.1811 ns |     1.1048 ns |    234.3 ns | 0.0226 |      96 B |
-|            DeserializeOriginalQuestionWithUtf8JsonSerializer |    399.9 ns |   0.0468 ns |     0.0390 ns |    399.9 ns | 0.0224 |      96 B |
-|                             DeserializePostWithJilSerializer |  7,937.5 ns |  33.7445 ns |    31.5646 ns |  7,924.0 ns | 0.5341 |    2272 B |
-|                        DeserializePostWithSpanJsonSerializer |  3,778.9 ns |   5.6012 ns |     4.9654 ns |  3,776.8 ns | 0.4234 |    1792 B |
-|                    DeserializePostWithSpanJsonUtf8Serializer |  4,550.6 ns |  11.5451 ns |    10.2344 ns |  4,551.1 ns | 0.4196 |    1792 B |
-|                        DeserializePostWithUtf8JsonSerializer |  7,791.8 ns |  26.8718 ns |    25.1359 ns |  7,801.5 ns | 0.4120 |    1792 B |
-|                        DeserializePrivilegeWithJilSerializer |    341.9 ns |   1.7798 ns |     1.6648 ns |    343.3 ns | 0.0548 |     232 B |
-|                   DeserializePrivilegeWithSpanJsonSerializer |    195.6 ns |   0.0611 ns |     0.0541 ns |    195.6 ns | 0.0322 |     136 B |
-|               DeserializePrivilegeWithSpanJsonUtf8Serializer |    265.7 ns |   0.3568 ns |     0.3338 ns |    265.7 ns | 0.0319 |     136 B |
-|                   DeserializePrivilegeWithUtf8JsonSerializer |    424.6 ns |   2.7251 ns |     2.2756 ns |    423.5 ns | 0.0319 |     136 B |
-|                 DeserializeQuestionTimelineWithJilSerializer |  3,148.4 ns |   6.4104 ns |     5.9963 ns |  3,148.2 ns | 0.2289 |     968 B |
-|            DeserializeQuestionTimelineWithSpanJsonSerializer |  1,562.9 ns |   4.0047 ns |     3.7460 ns |  1,561.2 ns | 0.1602 |     680 B |
-|        DeserializeQuestionTimelineWithSpanJsonUtf8Serializer |  1,764.5 ns |   1.8676 ns |     1.6556 ns |  1,764.1 ns | 0.1602 |     680 B |
-|            DeserializeQuestionTimelineWithUtf8JsonSerializer |  3,240.9 ns |   7.7138 ns |     7.2155 ns |  3,240.5 ns | 0.1602 |     680 B |
-|                         DeserializeQuestionWithJilSerializer | 44,057.4 ns | 856.2969 ns | 2,270.7779 ns | 42,937.5 ns | 2.1973 |    9480 B |
-|                    DeserializeQuestionWithSpanJsonSerializer | 17,568.7 ns | 258.9530 ns |   242.2248 ns | 17,554.0 ns | 1.9226 |    8136 B |
-|                DeserializeQuestionWithSpanJsonUtf8Serializer | 20,686.4 ns | 436.3625 ns |   502.5157 ns | 20,443.3 ns | 1.9226 |    8136 B |
-|                    DeserializeQuestionWithUtf8JsonSerializer | 31,232.6 ns |  51.7677 ns |    48.4235 ns | 31,235.7 ns | 1.8921 |    8136 B |
-|                      DeserializeRelatedSiteWithJilSerializer |    371.7 ns |   0.6078 ns |     0.5075 ns |    371.7 ns | 0.0682 |     288 B |
-|                 DeserializeRelatedSiteWithSpanJsonSerializer |    244.8 ns |   0.3198 ns |     0.2671 ns |    244.8 ns | 0.0453 |     192 B |
-|             DeserializeRelatedSiteWithSpanJsonUtf8Serializer |    375.5 ns |   0.4403 ns |     0.4119 ns |    375.5 ns | 0.0453 |     192 B |
-|                 DeserializeRelatedSiteWithUtf8JsonSerializer |    540.6 ns |   1.2116 ns |     1.0740 ns |    540.3 ns | 0.0448 |     192 B |
-|                DeserializeReputationHistoryWithJilSerializer |    647.3 ns |   1.4533 ns |     1.2136 ns |    647.5 ns | 0.0372 |     160 B |
-|           DeserializeReputationHistoryWithSpanJsonSerializer |    376.2 ns |   0.7007 ns |     0.6211 ns |    375.9 ns | 0.0148 |      64 B |
-|       DeserializeReputationHistoryWithSpanJsonUtf8Serializer |    353.7 ns |   0.6340 ns |     0.5294 ns |    353.4 ns | 0.0148 |      64 B |
-|           DeserializeReputationHistoryWithUtf8JsonSerializer |    602.6 ns |   3.2026 ns |     2.8390 ns |    602.5 ns | 0.0143 |      64 B |
-|                       DeserializeReputationWithJilSerializer |    818.0 ns |   1.1867 ns |     1.1100 ns |    817.4 ns | 0.0658 |     280 B |
-|                  DeserializeReputationWithSpanJsonSerializer |    520.6 ns |   1.0728 ns |     0.8958 ns |    520.3 ns | 0.0429 |     184 B |
-|              DeserializeReputationWithSpanJsonUtf8Serializer |    548.7 ns |   1.0117 ns |     0.9464 ns |    548.4 ns | 0.0429 |     184 B |
-|                  DeserializeReputationWithUtf8JsonSerializer |  1,063.7 ns |  10.6177 ns |     9.4124 ns |  1,058.1 ns | 0.0420 |     184 B |
-|                         DeserializeRevisionWithJilSerializer |  3,007.5 ns |   5.8300 ns |     5.1681 ns |  3,006.8 ns | 0.2556 |    1088 B |
-|                    DeserializeRevisionWithSpanJsonSerializer |  1,446.6 ns |   2.1627 ns |     1.9171 ns |  1,445.6 ns | 0.2346 |     992 B |
-|                DeserializeRevisionWithSpanJsonUtf8Serializer |  2,014.1 ns |  40.0709 ns |    39.3550 ns |  1,995.5 ns | 0.2327 |     992 B |
-|                    DeserializeRevisionWithUtf8JsonSerializer |  3,269.8 ns |   3.2065 ns |     2.9994 ns |  3,269.0 ns | 0.2327 |     992 B |
-|                    DeserializeSearchExcerptWithJilSerializer |  4,363.8 ns |   8.5194 ns |     7.9690 ns |  4,363.2 ns | 0.3052 |    1304 B |
-|               DeserializeSearchExcerptWithSpanJsonSerializer |  2,291.8 ns |  21.7592 ns |    20.3535 ns |  2,288.2 ns | 0.2403 |    1016 B |
-|           DeserializeSearchExcerptWithSpanJsonUtf8Serializer |  2,593.9 ns |   8.0585 ns |     7.5380 ns |  2,589.3 ns | 0.2403 |    1016 B |
-|               DeserializeSearchExcerptWithUtf8JsonSerializer |  4,461.8 ns |   5.7245 ns |     4.7802 ns |  4,460.0 ns | 0.2365 |    1016 B |
-|                      DeserializeShallowUserWithJilSerializer |  1,060.2 ns |   1.4811 ns |     1.2368 ns |  1,060.5 ns | 0.0839 |     360 B |
-|                 DeserializeShallowUserWithSpanJsonSerializer |    534.6 ns |   1.2945 ns |     1.2109 ns |    533.9 ns | 0.0620 |     264 B |
-|             DeserializeShallowUserWithSpanJsonUtf8Serializer |    661.3 ns |   1.0030 ns |     0.9382 ns |    660.8 ns | 0.0620 |     264 B |
-|                 DeserializeShallowUserWithUtf8JsonSerializer |  1,090.7 ns |   6.4610 ns |     6.0436 ns |  1,090.1 ns | 0.0610 |     264 B |
-|                             DeserializeSiteWithJilSerializer |  3,240.2 ns |   5.2966 ns |     4.4229 ns |  3,238.8 ns | 0.3586 |    1520 B |
-|                        DeserializeSiteWithSpanJsonSerializer |  1,748.6 ns |   1.8400 ns |     1.7212 ns |  1,748.1 ns | 0.3376 |    1424 B |
-|                    DeserializeSiteWithSpanJsonUtf8Serializer |  2,298.5 ns |   4.2938 ns |     4.0164 ns |  2,296.5 ns | 0.3357 |    1424 B |
-|                        DeserializeSiteWithUtf8JsonSerializer |  3,645.3 ns |  12.6740 ns |    11.8552 ns |  3,650.9 ns | 0.3357 |    1424 B |
-|                          DeserializeStylingWithJilSerializer |    395.3 ns |   0.8676 ns |     0.7691 ns |    395.3 ns | 0.0663 |     280 B |
-|                     DeserializeStylingWithSpanJsonSerializer |    212.6 ns |   1.2406 ns |     1.1605 ns |    212.3 ns | 0.0436 |     184 B |
-|                 DeserializeStylingWithSpanJsonUtf8Serializer |    340.7 ns |   0.2951 ns |     0.2760 ns |    340.5 ns | 0.0434 |     184 B |
-|                     DeserializeStylingWithUtf8JsonSerializer |    431.9 ns |   0.6178 ns |     0.5778 ns |    432.0 ns | 0.0434 |     184 B |
-|                    DeserializeSuggestedEditWithJilSerializer |  2,510.5 ns |  14.7923 ns |    13.8368 ns |  2,504.7 ns | 0.1831 |     776 B |
-|               DeserializeSuggestedEditWithSpanJsonSerializer |  1,325.7 ns |   1.0909 ns |     0.9670 ns |  1,325.2 ns | 0.1602 |     680 B |
-|           DeserializeSuggestedEditWithSpanJsonUtf8Serializer |  1,633.2 ns |   2.6897 ns |     2.5159 ns |  1,632.0 ns | 0.1602 |     680 B |
-|               DeserializeSuggestedEditWithUtf8JsonSerializer |  2,729.0 ns |  13.5212 ns |    12.6478 ns |  2,723.7 ns | 0.1602 |     680 B |
-|                         DeserializeTagScoreWithJilSerializer |  1,289.2 ns |   0.5451 ns |     0.5099 ns |  1,289.0 ns | 0.0935 |     400 B |
-|                    DeserializeTagScoreWithSpanJsonSerializer |    646.1 ns |   1.4721 ns |     1.3770 ns |    645.3 ns | 0.0725 |     304 B |
-|                DeserializeTagScoreWithSpanJsonUtf8Serializer |    781.9 ns |   5.6828 ns |     5.3157 ns |    778.8 ns | 0.0725 |     304 B |
-|                    DeserializeTagScoreWithUtf8JsonSerializer |  1,307.6 ns |   2.3614 ns |     2.0934 ns |  1,306.6 ns | 0.0725 |     304 B |
-|                       DeserializeTagSynonymWithJilSerializer |    704.9 ns |   1.1355 ns |     1.0622 ns |    705.1 ns | 0.0620 |     264 B |
-|                  DeserializeTagSynonymWithSpanJsonSerializer |    409.1 ns |   0.4942 ns |     0.3858 ns |    408.9 ns | 0.0401 |     168 B |
-|              DeserializeTagSynonymWithSpanJsonUtf8Serializer |    525.4 ns |   0.9336 ns |     0.8732 ns |    524.9 ns | 0.0401 |     168 B |
-|                  DeserializeTagSynonymWithUtf8JsonSerializer |    759.2 ns |   0.2863 ns |     0.2678 ns |    759.1 ns | 0.0401 |     168 B |
-|                          DeserializeTagWikiWithJilSerializer |  2,997.7 ns |  11.0991 ns |    10.3821 ns |  2,998.1 ns | 0.2480 |    1048 B |
-|                     DeserializeTagWikiWithSpanJsonSerializer |  1,533.2 ns |   5.1334 ns |     4.8018 ns |  1,532.5 ns | 0.1793 |     760 B |
-|                 DeserializeTagWikiWithSpanJsonUtf8Serializer |  1,818.8 ns |   1.6182 ns |     1.3513 ns |  1,818.4 ns | 0.1793 |     760 B |
-|                     DeserializeTagWikiWithUtf8JsonSerializer |  3,129.1 ns |   4.6494 ns |     4.3490 ns |  3,128.9 ns | 0.1793 |     760 B |
-|                              DeserializeTagWithJilSerializer |    872.8 ns |   0.2537 ns |     0.2373 ns |    872.8 ns | 0.0887 |     376 B |
-|                         DeserializeTagWithSpanJsonSerializer |    459.3 ns |   1.1081 ns |     1.0365 ns |    458.9 ns | 0.0663 |     280 B |
-|                     DeserializeTagWithSpanJsonUtf8Serializer |    559.5 ns |   0.1197 ns |     0.1000 ns |    559.5 ns | 0.0658 |     280 B |
-|                         DeserializeTagWithUtf8JsonSerializer |    926.3 ns |   5.4410 ns |     5.0895 ns |    925.8 ns | 0.0658 |     280 B |
-|                           DeserializeTopTagWithJilSerializer |    586.9 ns |   0.4842 ns |     0.4529 ns |    586.7 ns | 0.0486 |     208 B |
-|                      DeserializeTopTagWithSpanJsonSerializer |    303.5 ns |   3.9656 ns |     3.7094 ns |    305.8 ns | 0.0262 |     112 B |
-|                  DeserializeTopTagWithSpanJsonUtf8Serializer |    333.1 ns |   0.3015 ns |     0.2820 ns |    332.9 ns | 0.0262 |     112 B |
-|                      DeserializeTopTagWithUtf8JsonSerializer |    562.5 ns |   4.5535 ns |     4.2593 ns |    561.0 ns | 0.0257 |     112 B |
-|                     DeserializeUserTimelineWithJilSerializer |  1,120.4 ns |   0.5353 ns |     0.4470 ns |  1,120.2 ns | 0.0820 |     352 B |
-|                DeserializeUserTimelineWithSpanJsonSerializer |    624.5 ns |   0.9229 ns |     0.8633 ns |    624.5 ns | 0.0601 |     256 B |
-|            DeserializeUserTimelineWithSpanJsonUtf8Serializer |    685.9 ns |   3.5828 ns |     3.3514 ns |    684.8 ns | 0.0601 |     256 B |
-|                DeserializeUserTimelineWithUtf8JsonSerializer |  1,255.9 ns |   0.2519 ns |     0.2356 ns |  1,256.0 ns | 0.0591 |     256 B |
-|                             DeserializeUserWithJilSerializer |  3,865.2 ns |   7.2342 ns |     6.7669 ns |  3,864.5 ns | 0.1602 |     696 B |
-|                        DeserializeUserWithSpanJsonSerializer |  2,290.5 ns |   0.4785 ns |     0.3736 ns |  2,290.3 ns | 0.1411 |     600 B |
-|                    DeserializeUserWithSpanJsonUtf8Serializer |  2,035.3 ns |   0.7498 ns |     0.6261 ns |  2,035.1 ns | 0.1411 |     600 B |
-|                        DeserializeUserWithUtf8JsonSerializer |  3,379.2 ns |   7.2092 ns |     6.7435 ns |  3,378.5 ns | 0.1411 |     600 B |
-|                  DeserializeWritePermissionWithJilSerializer |    663.9 ns |   2.4243 ns |     2.2677 ns |    664.0 ns | 0.0515 |     216 B |
-|             DeserializeWritePermissionWithSpanJsonSerializer |    328.0 ns |   0.5520 ns |     0.4610 ns |    327.8 ns | 0.0281 |     120 B |
-|         DeserializeWritePermissionWithSpanJsonUtf8Serializer |    349.7 ns |   0.0901 ns |     0.0704 ns |    349.7 ns | 0.0281 |     120 B |
-|             DeserializeWritePermissionWithUtf8JsonSerializer |    613.8 ns |   0.2233 ns |     0.1744 ns |    613.7 ns | 0.0277 |     120 B |
-|                        SerializeAccessTokenWithJilSerializer |    512.7 ns |   0.5713 ns |     0.5064 ns |    512.8 ns | 0.2127 |     896 B |
-|                   SerializeAccessTokenWithSpanJsonSerializer |    283.9 ns |   0.3298 ns |     0.3085 ns |    283.8 ns | 0.0644 |     272 B |
-|               SerializeAccessTokenWithSpanJsonUtf8Serializer |    335.5 ns |   0.0573 ns |     0.0478 ns |    335.5 ns | 0.0377 |     160 B |
-|                   SerializeAccessTokenWithUtf8JsonSerializer |    498.1 ns |   0.0617 ns |     0.0547 ns |    498.1 ns | 0.0353 |     152 B |
-|                       SerializeAccountMergeWithJilSerializer |    360.8 ns |   0.1216 ns |     0.1137 ns |    360.8 ns | 0.2112 |     888 B |
-|                  SerializeAccountMergeWithSpanJsonSerializer |    235.5 ns |   0.1702 ns |     0.1592 ns |    235.4 ns | 0.0491 |     208 B |
-|              SerializeAccountMergeWithSpanJsonUtf8Serializer |    208.6 ns |   0.0241 ns |     0.0201 ns |    208.6 ns | 0.0284 |     120 B |
-|                  SerializeAccountMergeWithUtf8JsonSerializer |    378.9 ns |   0.0266 ns |     0.0236 ns |    378.9 ns | 0.0281 |     120 B |
-|                             SerializeAnswerWithJilSerializer |  4,894.0 ns |   8.8291 ns |     8.2588 ns |  4,892.9 ns | 2.0981 |    8824 B |
-|                        SerializeAnswerWithSpanJsonSerializer |  3,200.3 ns |  26.1512 ns |    24.4618 ns |  3,192.1 ns | 0.8774 |    3688 B |
-|                    SerializeAnswerWithSpanJsonUtf8Serializer |  3,095.7 ns |   3.8313 ns |     3.5838 ns |  3,094.6 ns | 0.4539 |    1920 B |
-|                        SerializeAnswerWithUtf8JsonSerializer |  5,478.4 ns |  24.3256 ns |    21.5640 ns |  5,480.6 ns | 0.4501 |    1912 B |
-|                         SerializeBadgeCountWithJilSerializer |    239.9 ns |   0.0176 ns |     0.0165 ns |    239.9 ns | 0.1407 |     592 B |
-|                    SerializeBadgeCountWithSpanJsonSerializer |    193.6 ns |   0.0398 ns |     0.0332 ns |    193.6 ns | 0.0341 |     144 B |
-|                SerializeBadgeCountWithSpanJsonUtf8Serializer |    163.5 ns |   0.0446 ns |     0.0373 ns |    163.5 ns | 0.0207 |      88 B |
-|                    SerializeBadgeCountWithUtf8JsonSerializer |    229.4 ns |   1.1424 ns |     1.0686 ns |    228.7 ns | 0.0207 |      88 B |
-|                              SerializeBadgeWithJilSerializer |  1,134.2 ns |   0.3346 ns |     0.3130 ns |  1,134.3 ns | 0.5646 |    2376 B |
-|                         SerializeBadgeWithSpanJsonSerializer |    706.6 ns |   0.1684 ns |     0.1575 ns |    706.6 ns | 0.1955 |     824 B |
-|                     SerializeBadgeWithSpanJsonUtf8Serializer |    799.3 ns |   6.4301 ns |     6.0147 ns |    799.5 ns | 0.1059 |     448 B |
-|                         SerializeBadgeWithUtf8JsonSerializer |  1,090.4 ns |   0.7786 ns |     0.6502 ns |  1,090.3 ns | 0.1030 |     440 B |
-|                      SerializeClosedDetailsWithJilSerializer |  1,252.1 ns |   0.2916 ns |     0.2435 ns |  1,252.1 ns | 0.5875 |    2472 B |
-|                 SerializeClosedDetailsWithSpanJsonSerializer |    905.0 ns |   7.2719 ns |     6.8021 ns |    901.0 ns | 0.2184 |     920 B |
-|             SerializeClosedDetailsWithSpanJsonUtf8Serializer |    849.5 ns |   1.3603 ns |     1.2059 ns |    849.1 ns | 0.1135 |     480 B |
-|                 SerializeClosedDetailsWithUtf8JsonSerializer |  1,146.8 ns |   0.4036 ns |     0.3775 ns |  1,146.9 ns | 0.1144 |     488 B |
-|                            SerializeCommentWithJilSerializer |  1,953.0 ns |   1.2912 ns |     1.0081 ns |  1,952.6 ns | 1.0300 |    4336 B |
-|                       SerializeCommentWithSpanJsonSerializer |  1,235.1 ns |   0.4032 ns |     0.3367 ns |  1,235.2 ns | 0.3548 |    1496 B |
-|                   SerializeCommentWithSpanJsonUtf8Serializer |  1,241.8 ns |   0.2492 ns |     0.2331 ns |  1,241.8 ns | 0.1869 |     792 B |
-|                       SerializeCommentWithUtf8JsonSerializer |  2,077.8 ns |   3.4408 ns |     3.2185 ns |  2,078.7 ns | 0.1831 |     784 B |
-|                              SerializeErrorWithJilSerializer |    344.9 ns |   0.0401 ns |     0.0290 ns |    344.9 ns | 0.1922 |     808 B |
-|                         SerializeErrorWithSpanJsonSerializer |    185.7 ns |   0.0238 ns |     0.0223 ns |    185.7 ns | 0.0417 |     176 B |
-|                     SerializeErrorWithSpanJsonUtf8Serializer |    218.7 ns |   0.0099 ns |     0.0071 ns |    218.7 ns | 0.0246 |     104 B |
-|                         SerializeErrorWithUtf8JsonSerializer |    210.9 ns |   0.0270 ns |     0.0253 ns |    210.9 ns | 0.0246 |     104 B |
-|                              SerializeEventWithJilSerializer |    535.6 ns |   0.0827 ns |     0.0774 ns |    535.6 ns | 0.2985 |    1256 B |
-|                         SerializeEventWithSpanJsonSerializer |    319.1 ns |   0.3865 ns |     0.3426 ns |    319.0 ns | 0.0682 |     288 B |
-|                     SerializeEventWithSpanJsonUtf8Serializer |    341.3 ns |   0.0638 ns |     0.0565 ns |    341.3 ns | 0.0377 |     160 B |
-|                         SerializeEventWithUtf8JsonSerializer |    483.8 ns |   0.3840 ns |     0.3592 ns |    483.8 ns | 0.0372 |     160 B |
-|                         SerializeFlagOptionWithJilSerializer |    987.5 ns |   0.1464 ns |     0.1298 ns |    987.5 ns | 0.5779 |    2432 B |
-|                    SerializeFlagOptionWithSpanJsonSerializer |    603.5 ns |   3.6225 ns |     3.3885 ns |    601.4 ns | 0.1879 |     792 B |
-|                SerializeFlagOptionWithSpanJsonUtf8Serializer |    576.9 ns |   0.0925 ns |     0.0865 ns |    576.9 ns | 0.0982 |     416 B |
-|                    SerializeFlagOptionWithUtf8JsonSerializer |    816.7 ns |   3.7538 ns |     3.5113 ns |    814.7 ns | 0.0982 |     416 B |
-|                          SerializeInboxItemWithJilSerializer |  2,939.3 ns |  13.9271 ns |    13.0274 ns |  2,934.2 ns | 1.0643 |    4472 B |
-|                     SerializeInboxItemWithSpanJsonSerializer |  1,498.0 ns |   0.5937 ns |     0.5263 ns |  1,498.1 ns | 0.4349 |    1832 B |
-|                 SerializeInboxItemWithSpanJsonUtf8Serializer |  1,782.0 ns |   0.5739 ns |     0.5368 ns |  1,782.0 ns | 0.2384 |    1008 B |
-|                     SerializeInboxItemWithUtf8JsonSerializer |  2,569.3 ns |   6.0581 ns |     5.6667 ns |  2,567.3 ns | 0.2327 |     992 B |
-|                               SerializeInfoWithJilSerializer |  3,677.7 ns |   5.1082 ns |     4.7782 ns |  3,678.4 ns | 1.6899 |    7104 B |
-|                          SerializeInfoWithSpanJsonSerializer |  2,121.2 ns |  10.9726 ns |    10.2638 ns |  2,122.7 ns | 0.5188 |    2192 B |
-|                      SerializeInfoWithSpanJsonUtf8Serializer |  2,367.5 ns |   2.1822 ns |     2.0412 ns |  2,367.2 ns | 0.2747 |    1160 B |
-|                          SerializeInfoWithUtf8JsonSerializer |  3,166.8 ns |  11.9706 ns |    11.1973 ns |  3,165.7 ns | 0.3395 |    1432 B |
-|                      SerializeMigrationInfoWithJilSerializer |  2,471.2 ns |   1.1878 ns |     1.1110 ns |  2,471.4 ns | 0.9918 |    4168 B |
-|                 SerializeMigrationInfoWithSpanJsonSerializer |  1,315.9 ns |  25.7923 ns |    24.1261 ns |  1,298.6 ns | 0.3700 |    1560 B |
-|             SerializeMigrationInfoWithSpanJsonUtf8Serializer |  1,504.8 ns |   0.5605 ns |     0.4969 ns |  1,504.7 ns | 0.1984 |     840 B |
-|                 SerializeMigrationInfoWithUtf8JsonSerializer |  2,223.6 ns |   1.9921 ns |     1.5553 ns |  2,223.4 ns | 0.1984 |     848 B |
-|             SerializeMobileAssociationBonusWithJilSerializer |    376.2 ns |   0.4460 ns |     0.3725 ns |    376.1 ns | 0.2093 |     880 B |
-|        SerializeMobileAssociationBonusWithSpanJsonSerializer |    256.1 ns |   0.0235 ns |     0.0209 ns |    256.2 ns | 0.0529 |     224 B |
-|    SerializeMobileAssociationBonusWithSpanJsonUtf8Serializer |    237.0 ns |   0.0253 ns |     0.0224 ns |    237.0 ns | 0.0281 |     120 B |
-|        SerializeMobileAssociationBonusWithUtf8JsonSerializer |    315.8 ns |   0.3392 ns |     0.3007 ns |    315.7 ns | 0.0300 |     128 B |
-|                   SerializeMobileBadgeAwardWithJilSerializer |    715.6 ns |   0.0523 ns |     0.0463 ns |    715.6 ns | 0.3538 |    1488 B |
-|              SerializeMobileBadgeAwardWithSpanJsonSerializer |    439.4 ns |   0.7803 ns |     0.6516 ns |    439.3 ns | 0.1159 |     488 B |
-|          SerializeMobileBadgeAwardWithSpanJsonUtf8Serializer |    476.2 ns |   0.2757 ns |     0.2302 ns |    476.1 ns | 0.0639 |     272 B |
-|              SerializeMobileBadgeAwardWithUtf8JsonSerializer |    663.0 ns |   0.1076 ns |     0.0954 ns |    663.0 ns | 0.0658 |     280 B |
-|                SerializeMobileBannerAdImageWithJilSerializer |    276.7 ns |   0.0616 ns |     0.0576 ns |    276.7 ns | 0.1407 |     592 B |
-|           SerializeMobileBannerAdImageWithSpanJsonSerializer |    204.5 ns |   0.0304 ns |     0.0254 ns |    204.5 ns | 0.0360 |     152 B |
-|       SerializeMobileBannerAdImageWithSpanJsonUtf8Serializer |    192.7 ns |   0.0547 ns |     0.0512 ns |    192.7 ns | 0.0207 |      88 B |
-|           SerializeMobileBannerAdImageWithUtf8JsonSerializer |    222.6 ns |   0.2756 ns |     0.2151 ns |    222.6 ns | 0.0207 |      88 B |
-|                     SerializeMobileBannerAdWithJilSerializer |    579.0 ns |   3.6251 ns |     3.3910 ns |    576.3 ns | 0.3080 |    1296 B |
-|                SerializeMobileBannerAdWithSpanJsonSerializer |    421.3 ns |   0.1102 ns |     0.0977 ns |    421.2 ns | 0.0796 |     336 B |
-|            SerializeMobileBannerAdWithSpanJsonUtf8Serializer |    412.8 ns |   0.0312 ns |     0.0260 ns |    412.7 ns | 0.0434 |     184 B |
-|                SerializeMobileBannerAdWithUtf8JsonSerializer |    459.9 ns |   0.0366 ns |     0.0324 ns |    459.9 ns | 0.0415 |     176 B |
-|                 SerializeMobileCareersJobAdWithJilSerializer |    612.4 ns |   0.1662 ns |     0.1388 ns |    612.4 ns | 0.3214 |    1352 B |
-|            SerializeMobileCareersJobAdWithSpanJsonSerializer |    327.7 ns |   0.0534 ns |     0.0474 ns |    327.7 ns | 0.0834 |     352 B |
-|        SerializeMobileCareersJobAdWithSpanJsonUtf8Serializer |    390.2 ns |   0.0413 ns |     0.0366 ns |    390.2 ns | 0.0472 |     200 B |
-|            SerializeMobileCareersJobAdWithUtf8JsonSerializer |    472.8 ns |   0.3871 ns |     0.3621 ns |    472.6 ns | 0.0505 |     216 B |
-|            SerializeMobileCommunityBulletinWithJilSerializer |  1,024.1 ns |   0.1777 ns |     0.1575 ns |  1,024.1 ns | 0.5474 |    2304 B |
-|       SerializeMobileCommunityBulletinWithSpanJsonSerializer |    566.8 ns |   0.3634 ns |     0.3035 ns |    566.7 ns | 0.1745 |     736 B |
-|   SerializeMobileCommunityBulletinWithSpanJsonUtf8Serializer |    612.8 ns |   0.0884 ns |     0.0738 ns |    612.8 ns | 0.0944 |     400 B |
-|       SerializeMobileCommunityBulletinWithUtf8JsonSerializer |    828.4 ns |   0.1222 ns |     0.1143 ns |    828.4 ns | 0.0906 |     384 B |
-|                         SerializeMobileFeedWithJilSerializer |  9,843.1 ns |  12.2149 ns |    10.8281 ns |  9,841.5 ns | 3.7689 |   15848 B |
-|                    SerializeMobileFeedWithSpanJsonSerializer |  6,064.3 ns |   6.3930 ns |     5.6672 ns |  6,063.2 ns | 1.5259 |    6424 B |
-|                SerializeMobileFeedWithSpanJsonUtf8Serializer |  6,062.1 ns |  22.6325 ns |    21.1704 ns |  6,054.0 ns | 0.7935 |    3344 B |
-|                    SerializeMobileFeedWithUtf8JsonSerializer |  8,433.5 ns |  60.2652 ns |    56.3721 ns |  8,425.4 ns | 0.7935 |    3360 B |
-|                    SerializeMobileInboxItemWithJilSerializer |    858.6 ns |   0.3360 ns |     0.2979 ns |    858.5 ns | 0.3691 |    1552 B |
-|               SerializeMobileInboxItemWithSpanJsonSerializer |    487.1 ns |   0.0745 ns |     0.0660 ns |    487.1 ns | 0.1307 |     552 B |
-|           SerializeMobileInboxItemWithSpanJsonUtf8Serializer |    523.8 ns |   3.8094 ns |     3.5633 ns |    520.9 ns | 0.0696 |     296 B |
-|               SerializeMobileInboxItemWithUtf8JsonSerializer |    674.2 ns |   0.5149 ns |     0.4020 ns |    673.9 ns | 0.0715 |     304 B |
-|                    SerializeMobilePrivilegeWithJilSerializer |    661.7 ns |   0.1299 ns |     0.1152 ns |    661.7 ns | 0.3481 |    1464 B |
-|               SerializeMobilePrivilegeWithSpanJsonSerializer |    373.5 ns |   2.2977 ns |     2.1493 ns |    372.2 ns | 0.1178 |     496 B |
-|           SerializeMobilePrivilegeWithSpanJsonUtf8Serializer |    469.1 ns |   0.3427 ns |     0.3206 ns |    469.2 ns | 0.0625 |     264 B |
-|               SerializeMobilePrivilegeWithUtf8JsonSerializer |    494.0 ns |   0.0623 ns |     0.0552 ns |    494.0 ns | 0.0639 |     272 B |
-|                     SerializeMobileQuestionWithJilSerializer |    850.2 ns |   4.7037 ns |     4.3999 ns |    847.0 ns | 0.5178 |    2176 B |
-|                SerializeMobileQuestionWithSpanJsonSerializer |    509.6 ns |   0.1082 ns |     0.0959 ns |    509.6 ns | 0.1497 |     632 B |
-|            SerializeMobileQuestionWithSpanJsonUtf8Serializer |    508.3 ns |   0.3735 ns |     0.3494 ns |    508.3 ns | 0.0792 |     336 B |
-|                SerializeMobileQuestionWithUtf8JsonSerializer |    742.6 ns |   0.2376 ns |     0.2107 ns |    742.6 ns | 0.0772 |     328 B |
-|                    SerializeMobileRepChangeWithJilSerializer |    515.1 ns |   0.1078 ns |     0.0956 ns |    515.1 ns | 0.2298 |     968 B |
-|               SerializeMobileRepChangeWithSpanJsonSerializer |    300.2 ns |   0.0437 ns |     0.0388 ns |    300.1 ns | 0.0720 |     304 B |
-|           SerializeMobileRepChangeWithSpanJsonUtf8Serializer |    365.2 ns |   0.1215 ns |     0.1077 ns |    365.2 ns | 0.0415 |     176 B |
-|               SerializeMobileRepChangeWithUtf8JsonSerializer |    402.2 ns |   0.0585 ns |     0.0488 ns |    402.1 ns | 0.0415 |     176 B |
-|                 SerializeMobileUpdateNoticeWithJilSerializer |    339.1 ns |   0.1312 ns |     0.1163 ns |    339.0 ns | 0.1750 |     736 B |
-|            SerializeMobileUpdateNoticeWithSpanJsonSerializer |    184.8 ns |   0.0234 ns |     0.0196 ns |    184.8 ns | 0.0455 |     192 B |
-|        SerializeMobileUpdateNoticeWithSpanJsonUtf8Serializer |    200.9 ns |   0.0176 ns |     0.0156 ns |    200.9 ns | 0.0265 |     112 B |
-|            SerializeMobileUpdateNoticeWithUtf8JsonSerializer |    172.8 ns |   0.0462 ns |     0.0432 ns |    172.8 ns | 0.0265 |     112 B |
-|                        SerializeNetworkUserWithJilSerializer |  1,017.0 ns |   2.0666 ns |     1.6134 ns |  1,016.6 ns | 0.5417 |    2280 B |
-|                   SerializeNetworkUserWithSpanJsonSerializer |    680.2 ns |   0.1191 ns |     0.1114 ns |    680.2 ns | 0.1783 |     752 B |
-|               SerializeNetworkUserWithSpanJsonUtf8Serializer |    612.7 ns |   0.2138 ns |     0.1895 ns |    612.6 ns | 0.0925 |     392 B |
-|                   SerializeNetworkUserWithUtf8JsonSerializer |  1,189.9 ns |   0.4320 ns |     0.3829 ns |  1,189.9 ns | 0.0916 |     392 B |
-|                             SerializeNoticeWithJilSerializer |    410.0 ns |   0.0616 ns |     0.0546 ns |    410.0 ns | 0.1998 |     840 B |
-|                        SerializeNoticeWithSpanJsonSerializer |    247.7 ns |   0.0492 ns |     0.0460 ns |    247.7 ns | 0.0510 |     216 B |
-|                    SerializeNoticeWithSpanJsonUtf8Serializer |    243.0 ns |   0.0153 ns |     0.0128 ns |    243.0 ns | 0.0281 |     120 B |
-|                        SerializeNoticeWithUtf8JsonSerializer |    400.6 ns |   0.0577 ns |     0.0481 ns |    400.6 ns | 0.0281 |     120 B |
-|                       SerializeNotificationWithJilSerializer |  2,599.3 ns |   1.6540 ns |     1.4662 ns |  2,599.1 ns | 1.0223 |    4304 B |
-|                  SerializeNotificationWithSpanJsonSerializer |  1,432.1 ns |   0.7825 ns |     0.6534 ns |  1,432.0 ns | 0.4025 |    1696 B |
-|              SerializeNotificationWithSpanJsonUtf8Serializer |  1,734.5 ns |   3.1384 ns |     2.7821 ns |  1,734.7 ns | 0.2136 |     904 B |
-|                  SerializeNotificationWithUtf8JsonSerializer |  2,404.7 ns |   8.2668 ns |     7.7328 ns |  2,402.8 ns | 0.2174 |     928 B |
-|                   SerializeOriginalQuestionWithJilSerializer |    354.9 ns |   0.0555 ns |     0.0492 ns |    354.9 ns | 0.2074 |     872 B |
-|              SerializeOriginalQuestionWithSpanJsonSerializer |    221.1 ns |   0.0471 ns |     0.0418 ns |    221.1 ns | 0.0532 |     224 B |
-|          SerializeOriginalQuestionWithSpanJsonUtf8Serializer |    235.9 ns |   0.0344 ns |     0.0305 ns |    235.9 ns | 0.0319 |     136 B |
-|              SerializeOriginalQuestionWithUtf8JsonSerializer |    285.6 ns |   0.0305 ns |     0.0254 ns |    285.6 ns | 0.0319 |     136 B |
-|                               SerializePostWithJilSerializer |  4,339.9 ns |   2.9263 ns |     2.5941 ns |  4,340.0 ns | 2.0218 |    8504 B |
-|                          SerializePostWithSpanJsonSerializer |  2,785.9 ns |   0.9911 ns |     0.9271 ns |  2,785.9 ns | 0.7973 |    3360 B |
-|                      SerializePostWithSpanJsonUtf8Serializer |  2,852.6 ns |   2.6572 ns |     2.4856 ns |  2,852.4 ns | 0.4158 |    1760 B |
-|                          SerializePostWithUtf8JsonSerializer |  4,900.2 ns |   5.0112 ns |     4.4423 ns |  4,900.6 ns | 0.4120 |    1744 B |
-|                          SerializePrivilegeWithJilSerializer |    357.3 ns |   0.0383 ns |     0.0358 ns |    357.3 ns | 0.1979 |     832 B |
-|                     SerializePrivilegeWithSpanJsonSerializer |    187.0 ns |   0.0273 ns |     0.0242 ns |    187.0 ns | 0.0455 |     192 B |
-|                 SerializePrivilegeWithSpanJsonUtf8Serializer |    220.0 ns |   0.0144 ns |     0.0128 ns |    220.0 ns | 0.0265 |     112 B |
-|                     SerializePrivilegeWithUtf8JsonSerializer |    221.1 ns |   0.0509 ns |     0.0452 ns |    221.1 ns | 0.0265 |     112 B |
-|                   SerializeQuestionTimelineWithJilSerializer |  1,979.4 ns |  11.2158 ns |     9.9425 ns |  1,978.5 ns | 1.0300 |    4328 B |
-|              SerializeQuestionTimelineWithSpanJsonSerializer |  1,236.8 ns |  12.0674 ns |    11.2879 ns |  1,231.3 ns | 0.3510 |    1480 B |
-|          SerializeQuestionTimelineWithSpanJsonUtf8Serializer |  1,214.7 ns |   0.2929 ns |     0.2596 ns |  1,214.6 ns | 0.1831 |     776 B |
-|              SerializeQuestionTimelineWithUtf8JsonSerializer |  2,069.9 ns |   3.2488 ns |     2.7129 ns |  2,069.9 ns | 0.1793 |     768 B |
-|                           SerializeQuestionWithJilSerializer | 18,021.5 ns |  16.2410 ns |    13.5620 ns | 18,017.7 ns | 7.2937 |   30680 B |
-|                      SerializeQuestionWithSpanJsonSerializer | 10,893.2 ns |  51.4986 ns |    48.1718 ns | 10,872.3 ns | 2.9297 |   12328 B |
-|                  SerializeQuestionWithSpanJsonUtf8Serializer | 11,550.5 ns |  15.8617 ns |    14.8370 ns | 11,548.6 ns | 1.5259 |    6432 B |
-|                      SerializeQuestionWithUtf8JsonSerializer | 18,635.4 ns |  36.7911 ns |    28.7241 ns | 18,626.6 ns | 1.5259 |    6432 B |
-|                        SerializeRelatedSiteWithJilSerializer |    417.7 ns |   0.0751 ns |     0.0627 ns |    417.7 ns | 0.2036 |     856 B |
-|                   SerializeRelatedSiteWithSpanJsonSerializer |    228.8 ns |   0.0306 ns |     0.0256 ns |    228.8 ns | 0.0513 |     216 B |
-|               SerializeRelatedSiteWithSpanJsonUtf8Serializer |    292.2 ns |   0.0525 ns |     0.0439 ns |    292.2 ns | 0.0300 |     128 B |
-|                   SerializeRelatedSiteWithUtf8JsonSerializer |    265.7 ns |   0.0460 ns |     0.0384 ns |    265.7 ns | 0.0300 |     128 B |
-|                  SerializeReputationHistoryWithJilSerializer |    476.8 ns |   0.1661 ns |     0.1387 ns |    476.8 ns | 0.3099 |    1304 B |
-|             SerializeReputationHistoryWithSpanJsonSerializer |    325.3 ns |   0.0483 ns |     0.0377 ns |    325.2 ns | 0.0815 |     344 B |
-|         SerializeReputationHistoryWithSpanJsonUtf8Serializer |    268.6 ns |   0.0234 ns |     0.0208 ns |    268.6 ns | 0.0434 |     184 B |
-|             SerializeReputationHistoryWithUtf8JsonSerializer |    525.7 ns |   0.1311 ns |     0.1227 ns |    525.6 ns | 0.0429 |     184 B |
-|                         SerializeReputationWithJilSerializer |    652.3 ns |   0.7598 ns |     0.6344 ns |    652.0 ns | 0.3443 |    1448 B |
-|                    SerializeReputationWithSpanJsonSerializer |    433.1 ns |   0.0882 ns |     0.0825 ns |    433.1 ns | 0.0968 |     408 B |
-|                SerializeReputationWithSpanJsonUtf8Serializer |    415.1 ns |   0.0668 ns |     0.0625 ns |    415.1 ns | 0.0548 |     232 B |
-|                    SerializeReputationWithUtf8JsonSerializer |    779.8 ns |   3.7281 ns |     3.4873 ns |    778.5 ns | 0.0544 |     232 B |
-|                           SerializeRevisionWithJilSerializer |  1,875.1 ns |   0.9523 ns |     0.8442 ns |  1,875.2 ns | 0.9327 |    3920 B |
-|                      SerializeRevisionWithSpanJsonSerializer |  1,068.4 ns |   2.6517 ns |     2.4804 ns |  1,069.4 ns | 0.3014 |    1272 B |
-|                  SerializeRevisionWithSpanJsonUtf8Serializer |  1,117.3 ns |   8.9376 ns |     7.9230 ns |  1,113.0 ns | 0.1621 |     688 B |
-|                      SerializeRevisionWithUtf8JsonSerializer |  1,776.5 ns |   1.4982 ns |     1.2511 ns |  1,776.2 ns | 0.1621 |     688 B |
-|                      SerializeSearchExcerptWithJilSerializer |  2,677.6 ns |   0.6734 ns |     0.5970 ns |  2,677.5 ns | 1.1368 |    4784 B |
-|                 SerializeSearchExcerptWithSpanJsonSerializer |  1,684.8 ns |   8.6046 ns |     8.0488 ns |  1,679.1 ns | 0.4692 |    1976 B |
-|             SerializeSearchExcerptWithSpanJsonUtf8Serializer |  1,698.8 ns |   4.0350 ns |     3.7744 ns |  1,697.3 ns | 0.2422 |    1024 B |
-|                 SerializeSearchExcerptWithUtf8JsonSerializer |  3,076.1 ns |   1.4530 ns |     1.2881 ns |  3,075.9 ns | 0.2403 |    1024 B |
-|                        SerializeShallowUserWithJilSerializer |    711.2 ns |   0.0539 ns |     0.0421 ns |    711.2 ns | 0.3557 |    1496 B |
-|                   SerializeShallowUserWithSpanJsonSerializer |    476.8 ns |   0.0965 ns |     0.0902 ns |    476.8 ns | 0.1249 |     528 B |
-|               SerializeShallowUserWithSpanJsonUtf8Serializer |    461.3 ns |   0.0247 ns |     0.0206 ns |    461.4 ns | 0.0663 |     280 B |
-|                   SerializeShallowUserWithUtf8JsonSerializer |    690.7 ns |   0.1130 ns |     0.1002 ns |    690.7 ns | 0.0658 |     280 B |
-|                               SerializeSiteWithJilSerializer |  2,229.5 ns |   0.1702 ns |     0.1421 ns |  2,229.6 ns | 0.9537 |    4016 B |
-|                          SerializeSiteWithSpanJsonSerializer |  1,093.4 ns |   0.3875 ns |     0.3025 ns |  1,093.4 ns | 0.3300 |    1392 B |
-|                      SerializeSiteWithSpanJsonUtf8Serializer |  1,415.3 ns |   0.2503 ns |     0.2090 ns |  1,415.3 ns | 0.1755 |     744 B |
-|                          SerializeSiteWithUtf8JsonSerializer |  1,857.4 ns |   8.5742 ns |     8.0203 ns |  1,852.8 ns | 0.1812 |     768 B |
-|                            SerializeStylingWithJilSerializer |    377.6 ns |   2.4975 ns |     2.3361 ns |    376.0 ns | 0.1807 |     760 B |
-|                       SerializeStylingWithSpanJsonSerializer |    178.4 ns |   0.0146 ns |     0.0122 ns |    178.4 ns | 0.0513 |     216 B |
-|                   SerializeStylingWithSpanJsonUtf8Serializer |    243.7 ns |   0.0216 ns |     0.0192 ns |    243.7 ns | 0.0300 |     128 B |
-|                       SerializeStylingWithUtf8JsonSerializer |    190.9 ns |   1.2814 ns |     1.1986 ns |    190.1 ns | 0.0303 |     128 B |
-|                      SerializeSuggestedEditWithJilSerializer |  1,730.5 ns |   2.0289 ns |     1.8978 ns |  1,730.4 ns | 0.8926 |    3752 B |
-|                 SerializeSuggestedEditWithSpanJsonSerializer |    971.6 ns |   0.1586 ns |     0.1484 ns |    971.5 ns | 0.2651 |    1120 B |
-|             SerializeSuggestedEditWithSpanJsonUtf8Serializer |  1,027.9 ns |   0.3160 ns |     0.2467 ns |  1,027.8 ns | 0.1411 |     600 B |
-|                 SerializeSuggestedEditWithUtf8JsonSerializer |  1,826.4 ns |   1.5827 ns |     1.3216 ns |  1,825.8 ns | 0.1411 |     600 B |
-|                           SerializeTagScoreWithJilSerializer |    855.9 ns |   0.1609 ns |     0.1426 ns |    855.8 ns | 0.5178 |    2176 B |
-|                      SerializeTagScoreWithSpanJsonSerializer |    572.8 ns |   4.2373 ns |     3.9635 ns |    569.9 ns | 0.1478 |     624 B |
-|                  SerializeTagScoreWithSpanJsonUtf8Serializer |    561.5 ns |   0.0898 ns |     0.0840 ns |    561.5 ns | 0.0792 |     336 B |
-|                      SerializeTagScoreWithUtf8JsonSerializer |    867.1 ns |   2.6463 ns |     2.4754 ns |    867.2 ns | 0.0792 |     336 B |
-|                         SerializeTagSynonymWithJilSerializer |    640.6 ns |   3.7769 ns |     3.5329 ns |    638.3 ns | 0.3099 |    1304 B |
-|                    SerializeTagSynonymWithSpanJsonSerializer |    355.4 ns |   0.0456 ns |     0.0381 ns |    355.4 ns | 0.0815 |     344 B |
-|                SerializeTagSynonymWithSpanJsonUtf8Serializer |    388.8 ns |   0.0695 ns |     0.0650 ns |    388.8 ns | 0.0453 |     192 B |
-|                    SerializeTagSynonymWithUtf8JsonSerializer |    667.0 ns |   2.8235 ns |     2.2044 ns |    665.8 ns | 0.0448 |     192 B |
-|                            SerializeTagWikiWithJilSerializer |  1,897.1 ns |   1.1882 ns |     1.1114 ns |  1,896.5 ns | 1.0071 |    4232 B |
-|                       SerializeTagWikiWithSpanJsonSerializer |  1,145.3 ns |   0.5488 ns |     0.5134 ns |  1,145.3 ns | 0.3376 |    1424 B |
-|                   SerializeTagWikiWithSpanJsonUtf8Serializer |  1,175.7 ns |   6.7786 ns |     6.0090 ns |  1,172.5 ns | 0.1755 |     744 B |
-|                       SerializeTagWikiWithUtf8JsonSerializer |  1,947.2 ns |   0.7827 ns |     0.6536 ns |  1,947.1 ns | 0.1717 |     736 B |
-|                                SerializeTagWithJilSerializer |    659.4 ns |   0.1407 ns |     0.1175 ns |    659.4 ns | 0.3290 |    1384 B |
-|                           SerializeTagWithSpanJsonSerializer |    364.0 ns |   0.0509 ns |     0.0452 ns |    364.0 ns | 0.0987 |     416 B |
-|                       SerializeTagWithSpanJsonUtf8Serializer |    398.7 ns |   0.2553 ns |     0.2388 ns |    398.8 ns | 0.0529 |     224 B |
-|                           SerializeTagWithUtf8JsonSerializer |    601.9 ns |   0.0236 ns |     0.0185 ns |    601.8 ns | 0.0525 |     224 B |
-|                             SerializeTopTagWithJilSerializer |    452.2 ns |   1.6365 ns |     1.5308 ns |    451.3 ns | 0.3085 |    1296 B |
-|                        SerializeTopTagWithSpanJsonSerializer |    312.5 ns |   0.0256 ns |     0.0239 ns |    312.5 ns | 0.0796 |     336 B |
-|                    SerializeTopTagWithSpanJsonUtf8Serializer |    302.7 ns |   0.1875 ns |     0.1464 ns |    302.7 ns | 0.0434 |     184 B |
-|                        SerializeTopTagWithUtf8JsonSerializer |    419.8 ns |   2.8500 ns |     2.6659 ns |    418.8 ns | 0.0434 |     184 B |
-|                       SerializeUserTimelineWithJilSerializer |    858.9 ns |   0.8703 ns |     0.7715 ns |    858.7 ns | 0.5045 |    2120 B |
-|                  SerializeUserTimelineWithSpanJsonSerializer |    555.9 ns |   0.8928 ns |     0.7914 ns |    555.7 ns | 0.1383 |     584 B |
-|              SerializeUserTimelineWithSpanJsonUtf8Serializer |    535.8 ns |   5.6922 ns |     5.3245 ns |    536.3 ns | 0.0715 |     304 B |
-|                  SerializeUserTimelineWithUtf8JsonSerializer |    858.6 ns |   0.6468 ns |     0.5734 ns |    858.4 ns | 0.0715 |     304 B |
-|                               SerializeUserWithJilSerializer |  2,314.0 ns |   0.8709 ns |     0.6799 ns |  2,314.2 ns | 1.0490 |    4408 B |
-|                          SerializeUserWithSpanJsonSerializer |  1,441.2 ns |   7.0040 ns |     6.5516 ns |  1,438.3 ns | 0.4234 |    1784 B |
-|                      SerializeUserWithSpanJsonUtf8Serializer |  1,403.9 ns |   1.2484 ns |     1.1678 ns |  1,403.8 ns | 0.2193 |     928 B |
-|                          SerializeUserWithUtf8JsonSerializer |  2,557.2 ns |   7.4818 ns |     6.9985 ns |  2,556.0 ns | 0.2174 |     920 B |
-|                    SerializeWritePermissionWithJilSerializer |    471.4 ns |   1.8701 ns |     1.6578 ns |    470.6 ns | 0.3161 |    1328 B |
-|               SerializeWritePermissionWithSpanJsonSerializer |    296.6 ns |   0.0403 ns |     0.0336 ns |    296.6 ns | 0.0873 |     368 B |
-|           SerializeWritePermissionWithSpanJsonUtf8Serializer |    264.2 ns |   0.0634 ns |     0.0562 ns |    264.2 ns | 0.0472 |     200 B |
-|               SerializeWritePermissionWithUtf8JsonSerializer |    422.8 ns |   1.4045 ns |     1.3137 ns |    423.2 ns | 0.0472 |     200 B |
+|                                                       Method |        Mean |       Error |      StdDev | Gen 0/1k Op | Gen 1/1k Op | Gen 2/1k Op | Allocated Memory/Op |
+|------------------------------------------------------------- |------------:|------------:|------------:|------------:|------------:|------------:|--------------------:|
+|                      DeserializeAccessTokenWithJilSerializer |    462.1 ns |   2.9624 ns |   2.7710 ns |      0.0544 |           - |           - |               344 B |
+|                  DeserializeAccessTokenWithJsonNetSerializer |  1,811.2 ns |   5.9760 ns |   5.5899 ns |      0.8221 |      0.0019 |           - |              5184 B |
+|                 DeserializeAccessTokenWithSpanJsonSerializer |    272.6 ns |   1.1596 ns |   1.0280 ns |      0.0391 |           - |           - |               248 B |
+|             DeserializeAccessTokenWithSpanJsonUtf8Serializer |    346.3 ns |   0.9107 ns |   0.8519 ns |      0.0391 |           - |           - |               248 B |
+|                 DeserializeAccessTokenWithUtf8JsonSerializer |    574.5 ns |   2.3733 ns |   2.2200 ns |      0.0381 |           - |           - |               248 B |
+|                     DeserializeAccountMergeWithJilSerializer |    352.2 ns |   1.3935 ns |   1.2353 ns |      0.0224 |           - |           - |               144 B |
+|                 DeserializeAccountMergeWithJsonNetSerializer |  1,306.9 ns |  10.0641 ns |   9.4139 ns |      0.4425 |      0.0019 |           - |              2800 B |
+|                DeserializeAccountMergeWithSpanJsonSerializer |    185.0 ns |   0.7303 ns |   0.6831 ns |      0.0074 |           - |           - |                48 B |
+|            DeserializeAccountMergeWithSpanJsonUtf8Serializer |    183.5 ns |   0.3408 ns |   0.3021 ns |      0.0074 |           - |           - |                48 B |
+|                DeserializeAccountMergeWithUtf8JsonSerializer |    298.9 ns |   0.2959 ns |   0.2310 ns |      0.0072 |           - |           - |                48 B |
+|                           DeserializeAnswerWithJilSerializer |  7,265.8 ns |  17.4207 ns |  16.2953 ns |      0.3967 |           - |           - |              2528 B |
+|                       DeserializeAnswerWithJsonNetSerializer | 26,367.5 ns |  45.0632 ns |  42.1521 ns |      1.4954 |      0.0305 |           - |              9528 B |
+|                      DeserializeAnswerWithSpanJsonSerializer |  3,520.0 ns |   8.8755 ns |   8.3022 ns |      0.3242 |           - |           - |              2048 B |
+|                  DeserializeAnswerWithSpanJsonUtf8Serializer |  4,060.7 ns |   8.0063 ns |   7.0974 ns |      0.3204 |           - |           - |              2048 B |
+|                      DeserializeAnswerWithUtf8JsonSerializer |  6,918.5 ns |  22.9452 ns |  21.4629 ns |      0.3204 |           - |           - |              2048 B |
+|                       DeserializeBadgeCountWithJilSerializer |    224.8 ns |   0.5426 ns |   0.5075 ns |      0.0215 |           - |           - |               136 B |
+|                   DeserializeBadgeCountWithJsonNetSerializer |  1,178.5 ns |   1.9694 ns |   1.7459 ns |      0.4387 |           - |           - |              2768 B |
+|                  DeserializeBadgeCountWithSpanJsonSerializer |    127.6 ns |   0.0716 ns |   0.0559 ns |      0.0062 |           - |           - |                40 B |
+|              DeserializeBadgeCountWithSpanJsonUtf8Serializer |    123.3 ns |   0.2632 ns |   0.2462 ns |      0.0062 |           - |           - |                40 B |
+|                  DeserializeBadgeCountWithUtf8JsonSerializer |    197.3 ns |   0.3254 ns |   0.3044 ns |      0.0062 |           - |           - |                40 B |
+|                            DeserializeBadgeWithJilSerializer |  1,487.9 ns |   5.0014 ns |   4.6783 ns |      0.0916 |           - |           - |               584 B |
+|                        DeserializeBadgeWithJsonNetSerializer |  6,364.2 ns |  11.8677 ns |  10.5204 ns |      0.6027 |           - |           - |              3832 B |
+|                       DeserializeBadgeWithSpanJsonSerializer |    712.7 ns |   1.4079 ns |   1.2480 ns |      0.0763 |           - |           - |               488 B |
+|                   DeserializeBadgeWithSpanJsonUtf8Serializer |    903.8 ns |   0.7069 ns |   0.5903 ns |      0.0763 |           - |           - |               488 B |
+|                       DeserializeBadgeWithUtf8JsonSerializer |  1,585.3 ns |   2.8980 ns |   2.7108 ns |      0.0763 |           - |           - |               488 B |
+|                    DeserializeClosedDetailsWithJilSerializer |  1,945.9 ns |   6.8507 ns |   6.4081 ns |      0.1259 |           - |           - |               800 B |
+|                DeserializeClosedDetailsWithJsonNetSerializer |  7,080.2 ns |  12.5478 ns |  11.1233 ns |      0.6256 |           - |           - |              4000 B |
+|               DeserializeClosedDetailsWithSpanJsonSerializer |    855.1 ns |   0.7863 ns |   0.6971 ns |      0.1106 |           - |           - |               704 B |
+|           DeserializeClosedDetailsWithSpanJsonUtf8Serializer |  1,041.8 ns |   0.8185 ns |   0.6834 ns |      0.1106 |           - |           - |               704 B |
+|               DeserializeClosedDetailsWithUtf8JsonSerializer |  1,743.2 ns |   5.2994 ns |   4.9571 ns |      0.1106 |           - |           - |               704 B |
+|                          DeserializeCommentWithJilSerializer |  2,602.2 ns |   6.7958 ns |   6.0243 ns |      0.1678 |           - |           - |              1080 B |
+|                      DeserializeCommentWithJsonNetSerializer | 11,049.0 ns |  40.9703 ns |  38.3236 ns |      1.0529 |           - |           - |              6712 B |
+|                     DeserializeCommentWithSpanJsonSerializer |  1,279.9 ns |   2.2589 ns |   2.1129 ns |      0.1240 |           - |           - |               792 B |
+|                 DeserializeCommentWithSpanJsonUtf8Serializer |  1,608.6 ns |   4.5854 ns |   4.0649 ns |      0.1240 |           - |           - |               792 B |
+|                     DeserializeCommentWithUtf8JsonSerializer |  2,774.3 ns |   6.0651 ns |   5.3766 ns |      0.1221 |           - |           - |               792 B |
+|                            DeserializeErrorWithJilSerializer |    250.8 ns |   0.1641 ns |   0.1281 ns |      0.0362 |           - |           - |               232 B |
+|                        DeserializeErrorWithJsonNetSerializer |  1,123.5 ns |   3.2520 ns |   2.8828 ns |      0.4387 |           - |           - |              2768 B |
+|                       DeserializeErrorWithSpanJsonSerializer |    141.1 ns |   0.2708 ns |   0.2533 ns |      0.0215 |           - |           - |               136 B |
+|                   DeserializeErrorWithSpanJsonUtf8Serializer |    187.4 ns |   0.3225 ns |   0.2859 ns |      0.0215 |           - |           - |               136 B |
+|                       DeserializeErrorWithUtf8JsonSerializer |    307.0 ns |   0.1218 ns |   0.0951 ns |      0.0215 |           - |           - |               136 B |
+|                            DeserializeEventWithJilSerializer |    476.6 ns |   0.2751 ns |   0.2298 ns |      0.0401 |           - |           - |               256 B |
+|                        DeserializeEventWithJsonNetSerializer |  2,200.8 ns |   6.1839 ns |   5.7844 ns |      0.7935 |      0.0038 |           - |              5008 B |
+|                       DeserializeEventWithSpanJsonSerializer |    273.0 ns |   0.1261 ns |   0.0984 ns |      0.0248 |           - |           - |               160 B |
+|                   DeserializeEventWithSpanJsonUtf8Serializer |    389.0 ns |   0.7053 ns |   0.6598 ns |      0.0248 |           - |           - |               160 B |
+|                       DeserializeEventWithUtf8JsonSerializer |    546.2 ns |   0.3906 ns |   0.3050 ns |      0.0248 |           - |           - |               160 B |
+|                       DeserializeFlagOptionWithJilSerializer |  1,288.3 ns |   2.5479 ns |   2.2587 ns |      0.1030 |           - |           - |               656 B |
+|                   DeserializeFlagOptionWithJsonNetSerializer |  4,767.0 ns |  13.4008 ns |  12.5352 ns |      0.5951 |           - |           - |              3784 B |
+|                  DeserializeFlagOptionWithSpanJsonSerializer |    601.9 ns |   8.8255 ns |   8.2554 ns |      0.0725 |           - |           - |               464 B |
+|              DeserializeFlagOptionWithSpanJsonUtf8Serializer |    742.4 ns |   1.5230 ns |   1.4246 ns |      0.0725 |           - |           - |               464 B |
+|                  DeserializeFlagOptionWithUtf8JsonSerializer |  1,278.4 ns |   2.6050 ns |   2.4368 ns |      0.0725 |           - |           - |               464 B |
+|                        DeserializeInboxItemWithJilSerializer |  3,858.3 ns |  12.5273 ns |  11.1051 ns |      0.2747 |           - |           - |              1768 B |
+|                    DeserializeInboxItemWithJsonNetSerializer | 12,127.0 ns |  36.6037 ns |  30.5657 ns |      0.7935 |      0.0153 |           - |              5112 B |
+|                   DeserializeInboxItemWithSpanJsonSerializer |  1,821.8 ns |   0.6896 ns |   0.5759 ns |      0.2632 |      0.0019 |           - |              1672 B |
+|               DeserializeInboxItemWithSpanJsonUtf8Serializer |  2,470.2 ns |   7.9256 ns |   7.4136 ns |      0.2632 |           - |           - |              1672 B |
+|                   DeserializeInboxItemWithUtf8JsonSerializer |  3,954.0 ns |  18.1139 ns |  16.9438 ns |      0.2594 |           - |           - |              1672 B |
+|                             DeserializeInfoWithJilSerializer |  4,610.0 ns |  12.1447 ns |  10.7660 ns |      0.2747 |           - |           - |              1744 B |
+|                         DeserializeInfoWithJsonNetSerializer | 13,822.9 ns |  41.2327 ns |  38.5691 ns |      1.1749 |      0.0153 |           - |              7448 B |
+|                        DeserializeInfoWithSpanJsonSerializer |  2,583.8 ns |   7.4816 ns |   6.9983 ns |      0.2594 |           - |           - |              1648 B |
+|                    DeserializeInfoWithSpanJsonUtf8Serializer |  3,192.5 ns |   7.7675 ns |   6.8857 ns |      0.2594 |           - |           - |              1648 B |
+|                        DeserializeInfoWithUtf8JsonSerializer |  4,745.0 ns |  13.1496 ns |  11.6568 ns |      0.2823 |           - |           - |              1816 B |
+|                    DeserializeMigrationInfoWithJilSerializer |  3,258.7 ns |   8.0818 ns |   7.5597 ns |      0.2441 |           - |           - |              1568 B |
+|                DeserializeMigrationInfoWithJsonNetSerializer | 10,041.8 ns |  48.0049 ns |  44.9038 ns |      1.0681 |      0.0153 |           - |              6768 B |
+|               DeserializeMigrationInfoWithSpanJsonSerializer |  1,532.5 ns |   3.7966 ns |   3.5514 ns |      0.2327 |      0.0019 |           - |              1472 B |
+|           DeserializeMigrationInfoWithSpanJsonUtf8Serializer |  2,133.1 ns |   4.8757 ns |   4.3222 ns |      0.2289 |           - |           - |              1472 B |
+|               DeserializeMigrationInfoWithUtf8JsonSerializer |  3,306.6 ns |   6.7412 ns |   6.3057 ns |      0.2289 |           - |           - |              1472 B |
+|           DeserializeMobileAssociationBonusWithJilSerializer |    339.9 ns |   0.2126 ns |   0.1660 ns |      0.0315 |           - |           - |               200 B |
+|       DeserializeMobileAssociationBonusWithJsonNetSerializer |  1,613.0 ns |   2.4650 ns |   2.1852 ns |      0.7782 |      0.0057 |           - |              4904 B |
+|      DeserializeMobileAssociationBonusWithSpanJsonSerializer |    203.6 ns |   0.3639 ns |   0.3404 ns |      0.0165 |           - |           - |               104 B |
+|  DeserializeMobileAssociationBonusWithSpanJsonUtf8Serializer |    183.3 ns |   0.3698 ns |   0.3459 ns |      0.0165 |           - |           - |               104 B |
+|      DeserializeMobileAssociationBonusWithUtf8JsonSerializer |    334.0 ns |   0.4676 ns |   0.4145 ns |      0.0162 |           - |           - |               104 B |
+|                 DeserializeMobileBadgeAwardWithJilSerializer |    746.4 ns |   0.6887 ns |   0.5751 ns |      0.0610 |           - |           - |               392 B |
+|             DeserializeMobileBadgeAwardWithJsonNetSerializer |  3,440.9 ns |  10.8851 ns |  10.1819 ns |      0.5074 |           - |           - |              3216 B |
+|            DeserializeMobileBadgeAwardWithSpanJsonSerializer |    454.6 ns |   4.5386 ns |   4.2455 ns |      0.0467 |           - |           - |               296 B |
+|        DeserializeMobileBadgeAwardWithSpanJsonUtf8Serializer |    502.9 ns |   1.0768 ns |   1.0072 ns |      0.0467 |           - |           - |               296 B |
+|            DeserializeMobileBadgeAwardWithUtf8JsonSerializer |    924.2 ns |   1.6181 ns |   1.5136 ns |      0.0467 |           - |           - |               296 B |
+|              DeserializeMobileBannerAdImageWithJilSerializer |    244.3 ns |   0.5873 ns |   0.5207 ns |      0.0286 |           - |           - |               184 B |
+|          DeserializeMobileBannerAdImageWithJsonNetSerializer |  1,176.0 ns |   4.2404 ns |   3.9664 ns |      0.4387 |           - |           - |              2768 B |
+|         DeserializeMobileBannerAdImageWithSpanJsonSerializer |    132.0 ns |   0.3382 ns |   0.3163 ns |      0.0138 |           - |           - |                88 B |
+|     DeserializeMobileBannerAdImageWithSpanJsonUtf8Serializer |    160.6 ns |   0.2949 ns |   0.2759 ns |      0.0138 |           - |           - |                88 B |
+|         DeserializeMobileBannerAdImageWithUtf8JsonSerializer |    251.6 ns |   0.4344 ns |   0.3851 ns |      0.0138 |           - |           - |                88 B |
+|                   DeserializeMobileBannerAdWithJilSerializer |    627.3 ns |   1.0160 ns |   0.9504 ns |      0.0601 |           - |           - |               384 B |
+|               DeserializeMobileBannerAdWithJsonNetSerializer |  2,689.2 ns |  12.4820 ns |  11.6757 ns |      0.8392 |           - |           - |              5296 B |
+|              DeserializeMobileBannerAdWithSpanJsonSerializer |    323.2 ns |   0.4403 ns |   0.3903 ns |      0.0453 |           - |           - |               288 B |
+|          DeserializeMobileBannerAdWithSpanJsonUtf8Serializer |    437.1 ns |   7.8410 ns |   7.3345 ns |      0.0453 |           - |           - |               288 B |
+|              DeserializeMobileBannerAdWithUtf8JsonSerializer |    618.7 ns |   0.5495 ns |   0.4588 ns |      0.0448 |           - |           - |               288 B |
+|               DeserializeMobileCareersJobAdWithJilSerializer |    562.2 ns |   0.5846 ns |   0.4882 ns |      0.0572 |           - |           - |               368 B |
+|           DeserializeMobileCareersJobAdWithJsonNetSerializer |  2,216.3 ns |   3.4008 ns |   3.0148 ns |      0.4730 |           - |           - |              3000 B |
+|          DeserializeMobileCareersJobAdWithSpanJsonSerializer |    281.0 ns |   0.7446 ns |   0.6601 ns |      0.0429 |           - |           - |               272 B |
+|      DeserializeMobileCareersJobAdWithSpanJsonUtf8Serializer |    397.9 ns |   0.7003 ns |   0.6208 ns |      0.0429 |           - |           - |               272 B |
+|          DeserializeMobileCareersJobAdWithUtf8JsonSerializer |    615.1 ns |   1.0611 ns |   0.9406 ns |      0.0429 |           - |           - |               272 B |
+|          DeserializeMobileCommunityBulletinWithJilSerializer |  1,280.5 ns |  19.3887 ns |  18.1362 ns |      0.0916 |           - |           - |               584 B |
+|      DeserializeMobileCommunityBulletinWithJsonNetSerializer |  4,651.8 ns |   7.1018 ns |   6.2955 ns |      0.5798 |           - |           - |              3688 B |
+|     DeserializeMobileCommunityBulletinWithSpanJsonSerializer |    574.3 ns |   1.1815 ns |   1.0474 ns |      0.0763 |           - |           - |               488 B |
+| DeserializeMobileCommunityBulletinWithSpanJsonUtf8Serializer |    756.4 ns |   1.2921 ns |   1.2086 ns |      0.0763 |           - |           - |               488 B |
+|     DeserializeMobileCommunityBulletinWithUtf8JsonSerializer |  1,220.9 ns |   0.5124 ns |   0.4000 ns |      0.0763 |           - |           - |               488 B |
+|                       DeserializeMobileFeedWithJilSerializer | 19,203.0 ns |  52.7982 ns |  46.8043 ns |      0.8850 |           - |           - |              5712 B |
+|                   DeserializeMobileFeedWithJsonNetSerializer | 44,323.0 ns |  77.3354 ns |  68.5558 ns |      2.0752 |      0.0610 |           - |             13384 B |
+|                  DeserializeMobileFeedWithSpanJsonSerializer |  6,142.5 ns |   9.2346 ns |   8.6381 ns |      0.8087 |      0.0229 |           - |              5136 B |
+|              DeserializeMobileFeedWithSpanJsonUtf8Serializer |  7,340.2 ns |  13.3373 ns |  11.1373 ns |      0.8087 |      0.0229 |           - |              5136 B |
+|                  DeserializeMobileFeedWithUtf8JsonSerializer | 12,524.5 ns |  23.3777 ns |  21.8675 ns |      0.8087 |      0.0153 |           - |              5136 B |
+|                  DeserializeMobileInboxItemWithJilSerializer |    856.8 ns |   2.6667 ns |   2.4944 ns |      0.0715 |           - |           - |               456 B |
+|              DeserializeMobileInboxItemWithJsonNetSerializer |  3,557.7 ns |   5.8337 ns |   5.4568 ns |      0.8392 |      0.0038 |           - |              5304 B |
+|             DeserializeMobileInboxItemWithSpanJsonSerializer |    429.1 ns |   0.5987 ns |   0.5601 ns |      0.0567 |           - |           - |               360 B |
+|         DeserializeMobileInboxItemWithSpanJsonUtf8Serializer |    661.3 ns |   1.2395 ns |   1.1594 ns |      0.0563 |           - |           - |               360 B |
+|             DeserializeMobileInboxItemWithUtf8JsonSerializer |    876.8 ns |   1.5909 ns |   1.4881 ns |      0.0563 |           - |           - |               360 B |
+|                  DeserializeMobilePrivilegeWithJilSerializer |    744.3 ns |   0.7046 ns |   0.5884 ns |      0.0591 |           - |           - |               376 B |
+|              DeserializeMobilePrivilegeWithJsonNetSerializer |  2,734.0 ns |   6.6998 ns |   6.2670 ns |      0.8125 |      0.0076 |           - |              5128 B |
+|             DeserializeMobilePrivilegeWithSpanJsonSerializer |    333.6 ns |   0.2501 ns |   0.1952 ns |      0.0439 |           - |           - |               280 B |
+|         DeserializeMobilePrivilegeWithSpanJsonUtf8Serializer |    445.0 ns |   0.3333 ns |   0.2954 ns |      0.0439 |           - |           - |               280 B |
+|             DeserializeMobilePrivilegeWithUtf8JsonSerializer |    720.2 ns |   0.2963 ns |   0.2313 ns |      0.0439 |           - |           - |               280 B |
+|                   DeserializeMobileQuestionWithJilSerializer |  1,028.4 ns |   2.1360 ns |   1.8935 ns |      0.0725 |           - |           - |               464 B |
+|               DeserializeMobileQuestionWithJsonNetSerializer |  3,717.5 ns |   6.9220 ns |   6.4749 ns |      0.5531 |           - |           - |              3496 B |
+|              DeserializeMobileQuestionWithSpanJsonSerializer |    462.2 ns |   2.9970 ns |   2.5027 ns |      0.0582 |           - |           - |               368 B |
+|          DeserializeMobileQuestionWithSpanJsonUtf8Serializer |    522.6 ns |   1.2959 ns |   1.1488 ns |      0.0572 |           - |           - |               368 B |
+|              DeserializeMobileQuestionWithUtf8JsonSerializer |    937.2 ns |   1.5262 ns |   1.2744 ns |      0.0572 |           - |           - |               368 B |
+|                  DeserializeMobileRepChangeWithJilSerializer |    486.3 ns |   1.7308 ns |   1.6190 ns |      0.0486 |           - |           - |               312 B |
+|              DeserializeMobileRepChangeWithJsonNetSerializer |  1,986.1 ns |   3.5691 ns |   2.7865 ns |      0.4654 |           - |           - |              2944 B |
+|             DeserializeMobileRepChangeWithSpanJsonSerializer |    243.0 ns |   0.4929 ns |   0.4369 ns |      0.0339 |           - |           - |               216 B |
+|         DeserializeMobileRepChangeWithSpanJsonUtf8Serializer |    337.4 ns |   0.4436 ns |   0.3704 ns |      0.0339 |           - |           - |               216 B |
+|             DeserializeMobileRepChangeWithUtf8JsonSerializer |    525.3 ns |   0.4472 ns |   0.3491 ns |      0.0334 |           - |           - |               216 B |
+|               DeserializeMobileUpdateNoticeWithJilSerializer |    256.9 ns |   0.9522 ns |   0.8907 ns |      0.0362 |           - |           - |               232 B |
+|           DeserializeMobileUpdateNoticeWithJsonNetSerializer |  1,069.8 ns |   3.7567 ns |   3.5140 ns |      0.4387 |           - |           - |              2768 B |
+|          DeserializeMobileUpdateNoticeWithSpanJsonSerializer |    171.6 ns |   0.1656 ns |   0.1468 ns |      0.0215 |           - |           - |               136 B |
+|      DeserializeMobileUpdateNoticeWithSpanJsonUtf8Serializer |    201.3 ns |   0.2255 ns |   0.1999 ns |      0.0215 |           - |           - |               136 B |
+|          DeserializeMobileUpdateNoticeWithUtf8JsonSerializer |    308.1 ns |   0.5346 ns |   0.5001 ns |      0.0215 |           - |           - |               136 B |
+|                      DeserializeNetworkUserWithJilSerializer |  1,301.0 ns |   4.9156 ns |   4.5981 ns |      0.0553 |           - |           - |               352 B |
+|                  DeserializeNetworkUserWithJsonNetSerializer |  4,912.9 ns |  13.8782 ns |  12.3027 ns |      0.5646 |           - |           - |              3600 B |
+|                 DeserializeNetworkUserWithSpanJsonSerializer |    635.3 ns |   0.4113 ns |   0.3211 ns |      0.0401 |           - |           - |               256 B |
+|             DeserializeNetworkUserWithSpanJsonUtf8Serializer |    670.3 ns |   0.7874 ns |   0.6980 ns |      0.0401 |           - |           - |               256 B |
+|                 DeserializeNetworkUserWithUtf8JsonSerializer |  1,203.7 ns |   1.4046 ns |   1.2451 ns |      0.0401 |           - |           - |               256 B |
+|                           DeserializeNoticeWithJilSerializer |    354.3 ns |   0.6605 ns |   0.5855 ns |      0.0300 |           - |           - |               192 B |
+|                       DeserializeNoticeWithJsonNetSerializer |  1,311.9 ns |   4.6817 ns |   4.3793 ns |      0.4425 |           - |           - |              2800 B |
+|                      DeserializeNoticeWithSpanJsonSerializer |    198.4 ns |   0.3115 ns |   0.2913 ns |      0.0150 |           - |           - |                96 B |
+|                  DeserializeNoticeWithSpanJsonUtf8Serializer |    243.2 ns |   0.1006 ns |   0.0785 ns |      0.0148 |           - |           - |                96 B |
+|                      DeserializeNoticeWithUtf8JsonSerializer |    371.3 ns |   0.1448 ns |   0.1130 ns |      0.0148 |           - |           - |                96 B |
+|                     DeserializeNotificationWithJilSerializer |  3,497.5 ns |   6.0739 ns |   5.3844 ns |      0.2556 |           - |           - |              1640 B |
+|                 DeserializeNotificationWithJsonNetSerializer | 10,596.2 ns |  32.7743 ns |  30.6571 ns |      1.0986 |      0.0153 |           - |              6960 B |
+|                DeserializeNotificationWithSpanJsonSerializer |  1,768.3 ns |  10.4501 ns |   9.7750 ns |      0.2441 |      0.0019 |           - |              1544 B |
+|            DeserializeNotificationWithSpanJsonUtf8Serializer |  2,117.0 ns |   2.2424 ns |   1.8725 ns |      0.2403 |           - |           - |              1544 B |
+|                DeserializeNotificationWithUtf8JsonSerializer |  3,663.4 ns |  10.4741 ns |   9.7975 ns |      0.2403 |           - |           - |              1544 B |
+|                 DeserializeOriginalQuestionWithJilSerializer |    345.6 ns |   0.3377 ns |   0.3159 ns |      0.0300 |           - |           - |               192 B |
+|             DeserializeOriginalQuestionWithJsonNetSerializer |  1,461.8 ns |   5.2556 ns |   4.9161 ns |      0.4463 |           - |           - |              2824 B |
+|            DeserializeOriginalQuestionWithSpanJsonSerializer |    171.3 ns |   0.2048 ns |   0.1710 ns |      0.0150 |           - |           - |                96 B |
+|        DeserializeOriginalQuestionWithSpanJsonUtf8Serializer |    220.4 ns |   0.5230 ns |   0.4892 ns |      0.0150 |           - |           - |                96 B |
+|            DeserializeOriginalQuestionWithUtf8JsonSerializer |    323.7 ns |   0.1576 ns |   0.1316 ns |      0.0148 |           - |           - |                96 B |
+|                             DeserializePostWithJilSerializer |  6,621.7 ns |  17.3331 ns |  16.2134 ns |      0.3586 |           - |           - |              2272 B |
+|                         DeserializePostWithJsonNetSerializer | 24,122.9 ns |  48.9229 ns |  45.7625 ns |      1.4038 |           - |           - |              9056 B |
+|                        DeserializePostWithSpanJsonSerializer |  2,992.9 ns |   5.4634 ns |   5.1105 ns |      0.2823 |           - |           - |              1792 B |
+|                    DeserializePostWithSpanJsonUtf8Serializer |  3,461.8 ns |   3.0502 ns |   2.7039 ns |      0.2823 |           - |           - |              1792 B |
+|                        DeserializePostWithUtf8JsonSerializer |  6,282.8 ns |  15.5053 ns |  14.5036 ns |      0.2747 |           - |           - |              1792 B |
+|                        DeserializePrivilegeWithJilSerializer |    272.4 ns |   0.1516 ns |   0.1183 ns |      0.0362 |           - |           - |               232 B |
+|                    DeserializePrivilegeWithJsonNetSerializer |  1,272.4 ns |   5.0772 ns |   4.5008 ns |      0.7668 |           - |           - |              4840 B |
+|                   DeserializePrivilegeWithSpanJsonSerializer |    140.5 ns |   0.1030 ns |   0.0804 ns |      0.0215 |           - |           - |               136 B |
+|               DeserializePrivilegeWithSpanJsonUtf8Serializer |    223.1 ns |   0.2830 ns |   0.2509 ns |      0.0215 |           - |           - |               136 B |
+|                   DeserializePrivilegeWithUtf8JsonSerializer |    344.2 ns |   2.1664 ns |   2.0265 ns |      0.0215 |           - |           - |               136 B |
+|                 DeserializeQuestionTimelineWithJilSerializer |  2,511.2 ns |   8.3827 ns |   7.4310 ns |      0.1488 |           - |           - |               968 B |
+|             DeserializeQuestionTimelineWithJsonNetSerializer | 10,456.2 ns |  21.6888 ns |  19.2266 ns |      0.7019 |           - |           - |              4528 B |
+|            DeserializeQuestionTimelineWithSpanJsonSerializer |  1,253.2 ns |   1.4404 ns |   1.2028 ns |      0.1068 |           - |           - |               680 B |
+|        DeserializeQuestionTimelineWithSpanJsonUtf8Serializer |  1,462.0 ns |   2.3427 ns |   2.0768 ns |      0.1068 |           - |           - |               680 B |
+|            DeserializeQuestionTimelineWithUtf8JsonSerializer |  2,536.1 ns |   6.1653 ns |   5.4654 ns |      0.1068 |           - |           - |               680 B |
+|                         DeserializeQuestionWithJilSerializer | 34,081.6 ns |  69.7806 ns |  61.8587 ns |      1.4648 |      0.0610 |           - |              9480 B |
+|                     DeserializeQuestionWithJsonNetSerializer | 87,227.6 ns | 107.6885 ns | 100.7319 ns |      3.1738 |      0.1221 |           - |             20680 B |
+|                    DeserializeQuestionWithSpanJsonSerializer | 13,718.8 ns |  16.7959 ns |  14.0253 ns |      1.2817 |      0.0610 |           - |              8136 B |
+|                DeserializeQuestionWithSpanJsonUtf8Serializer | 16,321.7 ns |  41.9570 ns |  37.1938 ns |      1.2817 |      0.0610 |           - |              8136 B |
+|                    DeserializeQuestionWithUtf8JsonSerializer | 25,820.5 ns |  44.1358 ns |  39.1253 ns |      1.2817 |      0.0305 |           - |              8136 B |
+|                      DeserializeRelatedSiteWithJilSerializer |    299.5 ns |   0.2801 ns |   0.2339 ns |      0.0453 |           - |           - |               288 B |
+|                  DeserializeRelatedSiteWithJsonNetSerializer |  1,472.0 ns |   4.1601 ns |   3.8914 ns |      0.4501 |      0.0019 |           - |              2848 B |
+|                 DeserializeRelatedSiteWithSpanJsonSerializer |    189.3 ns |   0.1580 ns |   0.1233 ns |      0.0303 |           - |           - |               192 B |
+|             DeserializeRelatedSiteWithSpanJsonUtf8Serializer |    261.8 ns |   0.5395 ns |   0.4783 ns |      0.0300 |           - |           - |               192 B |
+|                 DeserializeRelatedSiteWithUtf8JsonSerializer |    450.0 ns |   0.1743 ns |   0.1360 ns |      0.0300 |           - |           - |               192 B |
+|                DeserializeReputationHistoryWithJilSerializer |    509.4 ns |   1.9192 ns |   1.7952 ns |      0.0248 |           - |           - |               160 B |
+|            DeserializeReputationHistoryWithJsonNetSerializer |  2,142.7 ns |  10.2107 ns |   8.5264 ns |      0.4616 |           - |           - |              2936 B |
+|           DeserializeReputationHistoryWithSpanJsonSerializer |    280.4 ns |   0.4550 ns |   0.3800 ns |      0.0100 |           - |           - |                64 B |
+|       DeserializeReputationHistoryWithSpanJsonUtf8Serializer |    267.8 ns |   0.1080 ns |   0.0901 ns |      0.0100 |           - |           - |                64 B |
+|           DeserializeReputationHistoryWithUtf8JsonSerializer |    493.7 ns |   0.2923 ns |   0.2282 ns |      0.0095 |           - |           - |                64 B |
+|                       DeserializeReputationWithJilSerializer |    652.0 ns |   1.0170 ns |   0.9016 ns |      0.0439 |           - |           - |               280 B |
+|                   DeserializeReputationWithJsonNetSerializer |  3,128.8 ns |   4.7135 ns |   4.4090 ns |      0.4921 |      0.0038 |           - |              3128 B |
+|                  DeserializeReputationWithSpanJsonSerializer |    399.3 ns |   3.1400 ns |   2.9371 ns |      0.0286 |           - |           - |               184 B |
+|              DeserializeReputationWithSpanJsonUtf8Serializer |    444.7 ns |   0.1477 ns |   0.1233 ns |      0.0286 |           - |           - |               184 B |
+|                  DeserializeReputationWithUtf8JsonSerializer |    818.6 ns |   2.0505 ns |   1.9180 ns |      0.0286 |           - |           - |               184 B |
+|                         DeserializeRevisionWithJilSerializer |  2,370.5 ns |   3.5378 ns |   3.1362 ns |      0.1717 |           - |           - |              1088 B |
+|                     DeserializeRevisionWithJsonNetSerializer |  9,420.5 ns |  11.0087 ns |   9.1927 ns |      1.0376 |      0.0153 |           - |              6576 B |
+|                    DeserializeRevisionWithSpanJsonSerializer |  1,215.5 ns |   2.5130 ns |   2.3507 ns |      0.1564 |           - |           - |               992 B |
+|                DeserializeRevisionWithSpanJsonUtf8Serializer |  1,530.1 ns |   2.1336 ns |   1.8914 ns |      0.1564 |           - |           - |               992 B |
+|                    DeserializeRevisionWithUtf8JsonSerializer |  2,523.4 ns |   3.8240 ns |   3.3899 ns |      0.1526 |           - |           - |               992 B |
+|                    DeserializeSearchExcerptWithJilSerializer |  3,862.4 ns |   5.1864 ns |   4.3309 ns |      0.1984 |           - |           - |              1304 B |
+|                DeserializeSearchExcerptWithJsonNetSerializer | 13,316.1 ns |  25.9865 ns |  23.0364 ns |      0.8087 |           - |           - |              5200 B |
+|               DeserializeSearchExcerptWithSpanJsonSerializer |  1,802.2 ns |   3.7452 ns |   3.5033 ns |      0.1602 |           - |           - |              1016 B |
+|           DeserializeSearchExcerptWithSpanJsonUtf8Serializer |  2,145.8 ns |   3.5680 ns |   3.1629 ns |      0.1564 |           - |           - |              1016 B |
+|               DeserializeSearchExcerptWithUtf8JsonSerializer |  3,684.1 ns |   7.2051 ns |   6.7397 ns |      0.1564 |           - |           - |              1016 B |
+|                      DeserializeShallowUserWithJilSerializer |    826.7 ns |   1.5024 ns |   1.4053 ns |      0.0563 |           - |           - |               360 B |
+|                  DeserializeShallowUserWithJsonNetSerializer |  3,651.0 ns |   7.6668 ns |   7.1715 ns |      0.5302 |      0.0038 |           - |              3368 B |
+|                 DeserializeShallowUserWithSpanJsonSerializer |    413.4 ns |   0.6076 ns |   0.5683 ns |      0.0415 |           - |           - |               264 B |
+|             DeserializeShallowUserWithSpanJsonUtf8Serializer |    515.9 ns |   0.2298 ns |   0.2037 ns |      0.0410 |           - |           - |               264 B |
+|                 DeserializeShallowUserWithUtf8JsonSerializer |    870.4 ns |   1.7279 ns |   1.5317 ns |      0.0410 |           - |           - |               264 B |
+|                             DeserializeSiteWithJilSerializer |  2,762.8 ns |   6.7469 ns |   6.3110 ns |      0.2365 |           - |           - |              1520 B |
+|                         DeserializeSiteWithJsonNetSerializer |  8,509.2 ns |  17.0769 ns |  15.1383 ns |      1.0376 |      0.0153 |           - |              6600 B |
+|                        DeserializeSiteWithSpanJsonSerializer |  1,460.1 ns |   3.7362 ns |   3.4948 ns |      0.2251 |      0.0019 |           - |              1424 B |
+|                    DeserializeSiteWithSpanJsonUtf8Serializer |  1,862.6 ns |  16.0752 ns |  15.0367 ns |      0.2251 |      0.0019 |           - |              1424 B |
+|                        DeserializeSiteWithUtf8JsonSerializer |  2,875.1 ns |   6.4171 ns |   6.0025 ns |      0.2251 |           - |           - |              1424 B |
+|                          DeserializeStylingWithJilSerializer |    293.4 ns |   0.1618 ns |   0.1263 ns |      0.0443 |           - |           - |               280 B |
+|                      DeserializeStylingWithJsonNetSerializer |  1,165.3 ns |   3.2068 ns |   2.9997 ns |      0.7668 |      0.0057 |           - |              4840 B |
+|                     DeserializeStylingWithSpanJsonSerializer |    150.9 ns |   0.1110 ns |   0.0927 ns |      0.0291 |           - |           - |               184 B |
+|                 DeserializeStylingWithSpanJsonUtf8Serializer |    220.4 ns |   0.5110 ns |   0.4780 ns |      0.0291 |           - |           - |               184 B |
+|                     DeserializeStylingWithUtf8JsonSerializer |    378.4 ns |   0.1637 ns |   0.1278 ns |      0.0291 |           - |           - |               184 B |
+|                    DeserializeSuggestedEditWithJilSerializer |  2,140.9 ns |   8.5891 ns |   8.0342 ns |      0.1221 |           - |           - |               776 B |
+|                DeserializeSuggestedEditWithJsonNetSerializer |  8,017.3 ns |  12.7841 ns |  11.3328 ns |      0.9766 |           - |           - |              6240 B |
+|               DeserializeSuggestedEditWithSpanJsonSerializer |  1,017.7 ns |   2.0660 ns |   1.7252 ns |      0.1068 |           - |           - |               680 B |
+|           DeserializeSuggestedEditWithSpanJsonUtf8Serializer |  1,257.7 ns |   0.7857 ns |   0.6561 ns |      0.1068 |           - |           - |               680 B |
+|               DeserializeSuggestedEditWithUtf8JsonSerializer |  2,169.1 ns |   5.5884 ns |   5.2274 ns |      0.1068 |           - |           - |               680 B |
+|                         DeserializeTagScoreWithJilSerializer |  1,094.5 ns |   3.5509 ns |   3.3215 ns |      0.0629 |           - |           - |               400 B |
+|                     DeserializeTagScoreWithJsonNetSerializer |  4,716.8 ns |  12.6267 ns |  11.1932 ns |      0.8774 |           - |           - |              5576 B |
+|                    DeserializeTagScoreWithSpanJsonSerializer |    510.0 ns |   0.7234 ns |   0.6041 ns |      0.0477 |           - |           - |               304 B |
+|                DeserializeTagScoreWithSpanJsonUtf8Serializer |    585.1 ns |   0.3159 ns |   0.2638 ns |      0.0477 |           - |           - |               304 B |
+|                    DeserializeTagScoreWithUtf8JsonSerializer |  1,080.1 ns |   0.7167 ns |   0.5985 ns |      0.0477 |           - |           - |               304 B |
+|                       DeserializeTagSynonymWithJilSerializer |    577.8 ns |   0.7776 ns |   0.6894 ns |      0.0410 |           - |           - |               264 B |
+|                   DeserializeTagSynonymWithJsonNetSerializer |  1,989.5 ns |   5.7265 ns |   5.3566 ns |      0.4654 |           - |           - |              2944 B |
+|                  DeserializeTagSynonymWithSpanJsonSerializer |    312.3 ns |   0.2194 ns |   0.1832 ns |      0.0262 |           - |           - |               168 B |
+|              DeserializeTagSynonymWithSpanJsonUtf8Serializer |    354.9 ns |   0.2101 ns |   0.1754 ns |      0.0262 |           - |           - |               168 B |
+|                  DeserializeTagSynonymWithUtf8JsonSerializer |    693.1 ns |   1.5805 ns |   1.4784 ns |      0.0257 |           - |           - |               168 B |
+|                          DeserializeTagWikiWithJilSerializer |  2,389.6 ns |   5.2804 ns |   4.9393 ns |      0.1640 |           - |           - |              1048 B |
+|                      DeserializeTagWikiWithJsonNetSerializer |  9,142.4 ns |   7.6322 ns |   6.3732 ns |      0.6866 |           - |           - |              4368 B |
+|                     DeserializeTagWikiWithSpanJsonSerializer |  1,238.3 ns |   0.7446 ns |   0.6217 ns |      0.1183 |           - |           - |               760 B |
+|                 DeserializeTagWikiWithSpanJsonUtf8Serializer |  1,495.7 ns |   1.7872 ns |   1.4924 ns |      0.1183 |           - |           - |               760 B |
+|                     DeserializeTagWikiWithUtf8JsonSerializer |  2,531.8 ns |   3.2492 ns |   2.7132 ns |      0.1183 |           - |           - |               760 B |
+|                              DeserializeTagWithJilSerializer |    752.8 ns |   1.9807 ns |   1.8528 ns |      0.0591 |           - |           - |               376 B |
+|                          DeserializeTagWithJsonNetSerializer |  2,866.1 ns |  10.7313 ns |  10.0381 ns |      0.5264 |      0.0038 |           - |              3336 B |
+|                         DeserializeTagWithSpanJsonSerializer |    390.4 ns |   0.7018 ns |   0.6565 ns |      0.0439 |           - |           - |               280 B |
+|                     DeserializeTagWithSpanJsonUtf8Serializer |    422.5 ns |   1.3330 ns |   1.1817 ns |      0.0439 |           - |           - |               280 B |
+|                         DeserializeTagWithUtf8JsonSerializer |    714.4 ns |   0.4615 ns |   0.3854 ns |      0.0439 |           - |           - |               280 B |
+|                           DeserializeTopTagWithJilSerializer |    482.0 ns |   0.2224 ns |   0.1857 ns |      0.0324 |           - |           - |               208 B |
+|                       DeserializeTopTagWithJsonNetSerializer |  2,100.4 ns |   5.5396 ns |   5.1817 ns |      0.4616 |           - |           - |              2936 B |
+|                      DeserializeTopTagWithSpanJsonSerializer |    237.6 ns |   0.1655 ns |   0.1382 ns |      0.0176 |           - |           - |               112 B |
+|                  DeserializeTopTagWithSpanJsonUtf8Serializer |    267.4 ns |   0.1720 ns |   0.1436 ns |      0.0176 |           - |           - |               112 B |
+|                      DeserializeTopTagWithUtf8JsonSerializer |    460.2 ns |   0.1439 ns |   0.1124 ns |      0.0176 |           - |           - |               112 B |
+|                     DeserializeUserTimelineWithJilSerializer |    922.8 ns |   0.4115 ns |   0.3213 ns |      0.0553 |           - |           - |               352 B |
+|                 DeserializeUserTimelineWithJsonNetSerializer |  4,130.6 ns |  13.5296 ns |  12.6556 ns |      0.8469 |      0.0076 |           - |              5368 B |
+|                DeserializeUserTimelineWithSpanJsonSerializer |    511.0 ns |   5.0144 ns |   4.6905 ns |      0.0401 |           - |           - |               256 B |
+|            DeserializeUserTimelineWithSpanJsonUtf8Serializer |    583.2 ns |   0.5074 ns |   0.4237 ns |      0.0401 |           - |           - |               256 B |
+|                DeserializeUserTimelineWithUtf8JsonSerializer |  1,017.6 ns |   1.1962 ns |   0.9989 ns |      0.0401 |           - |           - |               256 B |
+|                             DeserializeUserWithJilSerializer |  3,244.1 ns |  15.5983 ns |  14.5906 ns |      0.1068 |           - |           - |               696 B |
+|                         DeserializeUserWithJsonNetSerializer | 10,403.8 ns |  23.8285 ns |  22.2892 ns |      0.7172 |           - |           - |              4616 B |
+|                        DeserializeUserWithSpanJsonSerializer |  1,898.8 ns |   3.5606 ns |   3.3306 ns |      0.0935 |           - |           - |               600 B |
+|                    DeserializeUserWithSpanJsonUtf8Serializer |  1,746.5 ns |   3.5411 ns |   3.3123 ns |      0.0935 |           - |           - |               600 B |
+|                        DeserializeUserWithUtf8JsonSerializer |  2,738.0 ns |   7.2066 ns |   6.3885 ns |      0.0916 |           - |           - |               600 B |
+|                  DeserializeWritePermissionWithJilSerializer |    542.7 ns |   0.2723 ns |   0.2126 ns |      0.0334 |           - |           - |               216 B |
+|              DeserializeWritePermissionWithJsonNetSerializer |  2,177.7 ns |   4.9965 ns |   4.6738 ns |      0.4730 |           - |           - |              2992 B |
+|             DeserializeWritePermissionWithSpanJsonSerializer |    254.9 ns |   0.3625 ns |   0.3027 ns |      0.0186 |           - |           - |               120 B |
+|         DeserializeWritePermissionWithSpanJsonUtf8Serializer |    260.2 ns |   0.1264 ns |   0.1055 ns |      0.0186 |           - |           - |               120 B |
+|             DeserializeWritePermissionWithUtf8JsonSerializer |    506.0 ns |   1.3144 ns |   1.2295 ns |      0.0181 |           - |           - |               120 B |
+|                        SerializeAccessTokenWithJilSerializer |    423.6 ns |   0.7218 ns |   0.6752 ns |      0.1421 |           - |           - |               896 B |
+|                    SerializeAccessTokenWithJsonNetSerializer |  1,281.1 ns |   2.4686 ns |   2.3091 ns |      0.2842 |           - |           - |              1800 B |
+|                   SerializeAccessTokenWithSpanJsonSerializer |    234.3 ns |   0.2737 ns |   0.2561 ns |      0.0429 |           - |           - |               272 B |
+|               SerializeAccessTokenWithSpanJsonUtf8Serializer |    265.1 ns |   0.3111 ns |   0.2429 ns |      0.0238 |           - |           - |               152 B |
+|                   SerializeAccessTokenWithUtf8JsonSerializer |    355.3 ns |   1.3695 ns |   1.1436 ns |      0.0238 |           - |           - |               152 B |
+|                       SerializeAccountMergeWithJilSerializer |    302.7 ns |   3.3401 ns |   3.1243 ns |      0.1407 |           - |           - |               888 B |
+|                   SerializeAccountMergeWithJsonNetSerializer |    859.6 ns |   1.5145 ns |   1.4167 ns |      0.2499 |           - |           - |              1576 B |
+|                  SerializeAccountMergeWithSpanJsonSerializer |    190.4 ns |   0.1311 ns |   0.1023 ns |      0.0329 |           - |           - |               208 B |
+|              SerializeAccountMergeWithSpanJsonUtf8Serializer |    163.9 ns |   0.1223 ns |   0.1021 ns |      0.0188 |           - |           - |               120 B |
+|                  SerializeAccountMergeWithUtf8JsonSerializer |    266.3 ns |   0.1039 ns |   0.0868 ns |      0.0186 |           - |           - |               120 B |
+|                             SerializeAnswerWithJilSerializer |  3,908.0 ns |   3.6039 ns |   3.1948 ns |      1.3962 |      0.0305 |           - |              8824 B |
+|                         SerializeAnswerWithJsonNetSerializer | 15,192.9 ns |  35.2358 ns |  32.9596 ns |      1.6022 |      0.0305 |           - |             10168 B |
+|                        SerializeAnswerWithSpanJsonSerializer |  2,590.7 ns |   9.4954 ns |   8.8820 ns |      0.5836 |      0.0038 |           - |              3688 B |
+|                    SerializeAnswerWithSpanJsonUtf8Serializer |  2,755.7 ns |   1.1808 ns |   0.9219 ns |      0.3014 |           - |           - |              1928 B |
+|                        SerializeAnswerWithUtf8JsonSerializer |  3,976.8 ns |   5.7243 ns |   4.7800 ns |      0.2975 |           - |           - |              1912 B |
+|                         SerializeBadgeCountWithJilSerializer |    224.9 ns |   0.8299 ns |   0.7763 ns |      0.0927 |           - |           - |               584 B |
+|                     SerializeBadgeCountWithJsonNetSerializer |    800.1 ns |   1.4357 ns |   1.3429 ns |      0.2394 |           - |           - |              1512 B |
+|                    SerializeBadgeCountWithSpanJsonSerializer |    156.0 ns |   0.0570 ns |   0.0445 ns |      0.0238 |           - |           - |               152 B |
+|                SerializeBadgeCountWithSpanJsonUtf8Serializer |    140.5 ns |   0.3426 ns |   0.2675 ns |      0.0138 |           - |           - |                88 B |
+|                    SerializeBadgeCountWithUtf8JsonSerializer |    160.9 ns |   0.1966 ns |   0.1743 ns |      0.0138 |           - |           - |                88 B |
+|                              SerializeBadgeWithJilSerializer |    904.4 ns |   1.4654 ns |   1.2991 ns |      0.3767 |      0.0029 |           - |              2376 B |
+|                          SerializeBadgeWithJsonNetSerializer |  3,519.3 ns |  22.1253 ns |  20.6960 ns |      0.4845 |           - |           - |              3072 B |
+|                         SerializeBadgeWithSpanJsonSerializer |    636.9 ns |   0.2497 ns |   0.2085 ns |      0.1316 |           - |           - |               832 B |
+|                     SerializeBadgeWithSpanJsonUtf8Serializer |    658.5 ns |   0.5417 ns |   0.4524 ns |      0.0677 |           - |           - |               432 B |
+|                         SerializeBadgeWithUtf8JsonSerializer |    827.0 ns |   0.9755 ns |   0.8146 ns |      0.0677 |           - |           - |               432 B |
+|                      SerializeClosedDetailsWithJilSerializer |  1,042.0 ns |   2.6789 ns |   2.5058 ns |      0.3929 |      0.0019 |           - |              2488 B |
+|                  SerializeClosedDetailsWithJsonNetSerializer |  4,300.4 ns |  12.2440 ns |  11.4531 ns |      0.5188 |           - |           - |              3288 B |
+|                 SerializeClosedDetailsWithSpanJsonSerializer |    684.8 ns |   0.2012 ns |   0.1571 ns |      0.1440 |           - |           - |               912 B |
+|             SerializeClosedDetailsWithSpanJsonUtf8Serializer |    781.1 ns |   5.3014 ns |   4.6995 ns |      0.0782 |           - |           - |               496 B |
+|                 SerializeClosedDetailsWithUtf8JsonSerializer |    869.2 ns |   0.6272 ns |   0.4897 ns |      0.0763 |           - |           - |               488 B |
+|                            SerializeCommentWithJilSerializer |  1,557.5 ns |   0.7538 ns |   0.5885 ns |      0.6866 |      0.0076 |           - |              4336 B |
+|                        SerializeCommentWithJsonNetSerializer |  6,069.6 ns |  35.2939 ns |  33.0140 ns |      0.8011 |      0.0076 |           - |              5072 B |
+|                       SerializeCommentWithSpanJsonSerializer |  1,014.3 ns |   0.7250 ns |   0.6054 ns |      0.2365 |           - |           - |              1504 B |
+|                   SerializeCommentWithSpanJsonUtf8Serializer |  1,040.4 ns |   1.4157 ns |   1.1053 ns |      0.1221 |           - |           - |               776 B |
+|                       SerializeCommentWithUtf8JsonSerializer |  1,551.0 ns |   6.3328 ns |   5.9237 ns |      0.1240 |           - |           - |               792 B |
+|                              SerializeErrorWithJilSerializer |    274.9 ns |   0.3797 ns |   0.3171 ns |      0.1292 |           - |           - |               816 B |
+|                          SerializeErrorWithJsonNetSerializer |    699.6 ns |   9.5224 ns |   8.9072 ns |      0.2365 |           - |           - |              1496 B |
+|                         SerializeErrorWithSpanJsonSerializer |    143.2 ns |   0.2960 ns |   0.2768 ns |      0.0279 |           - |           - |               176 B |
+|                     SerializeErrorWithSpanJsonUtf8Serializer |    194.3 ns |   0.3191 ns |   0.2828 ns |      0.0165 |           - |           - |               104 B |
+|                         SerializeErrorWithUtf8JsonSerializer |    156.8 ns |   0.3085 ns |   0.2886 ns |      0.0165 |           - |           - |               104 B |
+|                              SerializeEventWithJilSerializer |    437.6 ns |   1.5243 ns |   1.4258 ns |      0.1993 |      0.0005 |           - |              1256 B |
+|                          SerializeEventWithJsonNetSerializer |  1,088.1 ns |  12.3856 ns |  11.5855 ns |      0.2575 |           - |           - |              1632 B |
+|                         SerializeEventWithSpanJsonSerializer |    247.6 ns |   0.5072 ns |   0.4744 ns |      0.0453 |           - |           - |               288 B |
+|                     SerializeEventWithSpanJsonUtf8Serializer |    252.5 ns |   0.3304 ns |   0.2929 ns |      0.0248 |           - |           - |               160 B |
+|                         SerializeEventWithUtf8JsonSerializer |    373.3 ns |   0.1831 ns |   0.1529 ns |      0.0248 |           - |           - |               160 B |
+|                         SerializeFlagOptionWithJilSerializer |    770.5 ns |   1.3824 ns |   1.2931 ns |      0.3853 |      0.0029 |           - |              2432 B |
+|                     SerializeFlagOptionWithJsonNetSerializer |  3,175.8 ns |  37.4190 ns |  33.1710 ns |      0.4959 |      0.0038 |           - |              3152 B |
+|                    SerializeFlagOptionWithSpanJsonSerializer |    467.2 ns |   0.8149 ns |   0.7224 ns |      0.1240 |           - |           - |               784 B |
+|                SerializeFlagOptionWithSpanJsonUtf8Serializer |    442.0 ns |   0.1546 ns |   0.1207 ns |      0.0668 |           - |           - |               424 B |
+|                    SerializeFlagOptionWithUtf8JsonSerializer |    596.6 ns |   0.6553 ns |   0.6129 ns |      0.0648 |           - |           - |               416 B |
+|                          SerializeInboxItemWithJilSerializer |  2,324.3 ns |   8.7827 ns |   8.2154 ns |      0.7057 |      0.0076 |           - |              4464 B |
+|                      SerializeInboxItemWithJsonNetSerializer |  6,814.0 ns |  43.3628 ns |  40.5616 ns |      0.8316 |      0.0076 |           - |              5288 B |
+|                     SerializeInboxItemWithSpanJsonSerializer |  1,437.4 ns |   9.1598 ns |   8.5681 ns |      0.2918 |           - |           - |              1848 B |
+|                 SerializeInboxItemWithSpanJsonUtf8Serializer |  1,625.9 ns |   1.4579 ns |   1.1382 ns |      0.1545 |           - |           - |               984 B |
+|                     SerializeInboxItemWithUtf8JsonSerializer |  1,916.3 ns |   2.0541 ns |   1.7153 ns |      0.1526 |           - |           - |               992 B |
+|                               SerializeInfoWithJilSerializer |  2,788.0 ns |   5.3394 ns |   4.4586 ns |      1.1253 |      0.0229 |           - |              7096 B |
+|                           SerializeInfoWithJsonNetSerializer |  8,008.9 ns |  38.3722 ns |  34.0160 ns |      1.2665 |      0.0153 |           - |              8096 B |
+|                          SerializeInfoWithSpanJsonSerializer |  1,809.9 ns |   2.6266 ns |   2.1933 ns |      0.3471 |      0.0019 |           - |              2192 B |
+|                      SerializeInfoWithSpanJsonUtf8Serializer |  2,033.5 ns |   7.0862 ns |   6.2817 ns |      0.1793 |           - |           - |              1152 B |
+|                          SerializeInfoWithUtf8JsonSerializer |  2,579.6 ns |   4.0231 ns |   3.7632 ns |      0.2289 |           - |           - |              1456 B |
+|                      SerializeMigrationInfoWithJilSerializer |  1,998.1 ns |   1.5119 ns |   1.2625 ns |      0.6599 |      0.0076 |           - |              4168 B |
+|                  SerializeMigrationInfoWithJsonNetSerializer |  5,907.2 ns |  21.4842 ns |  20.0963 ns |      0.7782 |      0.0076 |           - |              4920 B |
+|                 SerializeMigrationInfoWithSpanJsonSerializer |  1,179.7 ns |   2.8651 ns |   2.5399 ns |      0.2441 |           - |           - |              1552 B |
+|             SerializeMigrationInfoWithSpanJsonUtf8Serializer |  1,460.1 ns |   2.2389 ns |   1.9847 ns |      0.1335 |           - |           - |               848 B |
+|                 SerializeMigrationInfoWithUtf8JsonSerializer |  1,714.6 ns |   2.9411 ns |   2.6072 ns |      0.1316 |           - |           - |               840 B |
+|             SerializeMobileAssociationBonusWithJilSerializer |    287.4 ns |   0.1945 ns |   0.1624 ns |      0.1392 |           - |           - |               880 B |
+|         SerializeMobileAssociationBonusWithJsonNetSerializer |    974.3 ns |   5.1979 ns |   4.8621 ns |      0.2499 |           - |           - |              1584 B |
+|        SerializeMobileAssociationBonusWithSpanJsonSerializer |    211.2 ns |   0.5599 ns |   0.5238 ns |      0.0353 |           - |           - |               224 B |
+|    SerializeMobileAssociationBonusWithSpanJsonUtf8Serializer |    193.4 ns |   0.0846 ns |   0.0706 ns |      0.0200 |           - |           - |               128 B |
+|        SerializeMobileAssociationBonusWithUtf8JsonSerializer |    215.5 ns |   0.4109 ns |   0.3844 ns |      0.0200 |           - |           - |               128 B |
+|                   SerializeMobileBadgeAwardWithJilSerializer |    568.6 ns |   0.2329 ns |   0.1818 ns |      0.2327 |      0.0010 |           - |              1472 B |
+|               SerializeMobileBadgeAwardWithJsonNetSerializer |  1,822.0 ns |   3.9728 ns |   3.7162 ns |      0.2995 |           - |           - |              1896 B |
+|              SerializeMobileBadgeAwardWithSpanJsonSerializer |    367.8 ns |   1.0219 ns |   0.9558 ns |      0.0758 |           - |           - |               480 B |
+|          SerializeMobileBadgeAwardWithSpanJsonUtf8Serializer |    409.1 ns |   0.1476 ns |   0.1233 ns |      0.0415 |           - |           - |               264 B |
+|              SerializeMobileBadgeAwardWithUtf8JsonSerializer |    487.1 ns |   0.2321 ns |   0.1812 ns |      0.0410 |           - |           - |               264 B |
+|                SerializeMobileBannerAdImageWithJilSerializer |    219.2 ns |   0.2876 ns |   0.2549 ns |      0.0939 |           - |           - |               592 B |
+|            SerializeMobileBannerAdImageWithJsonNetSerializer |    757.9 ns |   1.0094 ns |   0.9442 ns |      0.2384 |           - |           - |              1504 B |
+|           SerializeMobileBannerAdImageWithSpanJsonSerializer |    159.8 ns |   0.1338 ns |   0.1186 ns |      0.0238 |           - |           - |               152 B |
+|       SerializeMobileBannerAdImageWithSpanJsonUtf8Serializer |    156.9 ns |   0.1915 ns |   0.1698 ns |      0.0138 |           - |           - |                88 B |
+|           SerializeMobileBannerAdImageWithUtf8JsonSerializer |    172.9 ns |   0.2114 ns |   0.1874 ns |      0.0150 |           - |           - |                96 B |
+|                     SerializeMobileBannerAdWithJilSerializer |    456.1 ns |   0.1466 ns |   0.1224 ns |      0.2055 |      0.0005 |           - |              1296 B |
+|                 SerializeMobileBannerAdWithJsonNetSerializer |  1,774.0 ns |   6.8496 ns |   6.0720 ns |      0.3033 |           - |           - |              1920 B |
+|                SerializeMobileBannerAdWithSpanJsonSerializer |    310.4 ns |   0.1759 ns |   0.1373 ns |      0.0505 |           - |           - |               320 B |
+|            SerializeMobileBannerAdWithSpanJsonUtf8Serializer |    335.4 ns |   0.7671 ns |   0.7175 ns |      0.0277 |           - |           - |               176 B |
+|                SerializeMobileBannerAdWithUtf8JsonSerializer |    345.8 ns |   0.2249 ns |   0.1756 ns |      0.0286 |           - |           - |               184 B |
+|                 SerializeMobileCareersJobAdWithJilSerializer |    485.0 ns |   0.2437 ns |   0.1903 ns |      0.2136 |           - |           - |              1352 B |
+|             SerializeMobileCareersJobAdWithJsonNetSerializer |  1,343.1 ns |   4.9838 ns |   4.6618 ns |      0.2708 |           - |           - |              1712 B |
+|            SerializeMobileCareersJobAdWithSpanJsonSerializer |    293.3 ns |   0.1669 ns |   0.1303 ns |      0.0553 |           - |           - |               352 B |
+|        SerializeMobileCareersJobAdWithSpanJsonUtf8Serializer |    325.1 ns |   0.2467 ns |   0.1926 ns |      0.0315 |           - |           - |               200 B |
+|            SerializeMobileCareersJobAdWithUtf8JsonSerializer |    349.2 ns |   0.2902 ns |   0.2423 ns |      0.0315 |           - |           - |               200 B |
+|            SerializeMobileCommunityBulletinWithJilSerializer |    821.3 ns |   1.8321 ns |   1.7137 ns |      0.3643 |      0.0019 |           - |              2296 B |
+|        SerializeMobileCommunityBulletinWithJsonNetSerializer |  2,716.1 ns |   6.0796 ns |   5.6869 ns |      0.4730 |           - |           - |              3000 B |
+|       SerializeMobileCommunityBulletinWithSpanJsonSerializer |    504.6 ns |   0.3816 ns |   0.2979 ns |      0.1144 |           - |           - |               728 B |
+|   SerializeMobileCommunityBulletinWithSpanJsonUtf8Serializer |    553.2 ns |   0.2802 ns |   0.2340 ns |      0.0610 |           - |           - |               392 B |
+|       SerializeMobileCommunityBulletinWithUtf8JsonSerializer |    662.6 ns |   1.1454 ns |   1.0154 ns |      0.0601 |           - |           - |               384 B |
+|                         SerializeMobileFeedWithJilSerializer |  7,640.3 ns |  13.2416 ns |  12.3862 ns |      2.5177 |      0.1144 |           - |             15872 B |
+|                     SerializeMobileFeedWithJsonNetSerializer | 27,555.3 ns |  72.9534 ns |  68.2407 ns |      2.8687 |      0.1221 |           - |             18256 B |
+|                    SerializeMobileFeedWithSpanJsonSerializer |  4,753.0 ns |   4.8917 ns |   4.0848 ns |      1.0147 |      0.0153 |           - |              6424 B |
+|                SerializeMobileFeedWithSpanJsonUtf8Serializer |   5130.0 ns |   1.2643 ns |   1.1603 ns |      0.5264 |           - |           - |              3260 B |
+|                    SerializeMobileFeedWithUtf8JsonSerializer |  6,119.5 ns |  26.1247 ns |  24.4370 ns |      0.5264 |           - |           - |              3336 B |
+|                    SerializeMobileInboxItemWithJilSerializer |    704.2 ns |   3.3030 ns |   2.9281 ns |      0.2460 |      0.0010 |           - |              1552 B |
+|                SerializeMobileInboxItemWithJsonNetSerializer |  2,021.4 ns |   1.8640 ns |   1.4553 ns |      0.4044 |           - |           - |              2576 B |
+|               SerializeMobileInboxItemWithSpanJsonSerializer |    432.0 ns |   0.6919 ns |   0.6133 ns |      0.0873 |           - |           - |               552 B |
+|           SerializeMobileInboxItemWithSpanJsonUtf8Serializer |    460.1 ns |   0.6597 ns |   0.6171 ns |      0.0467 |           - |           - |               296 B |
+|               SerializeMobileInboxItemWithUtf8JsonSerializer |    530.4 ns |   0.8131 ns |   0.7208 ns |      0.0477 |           - |           - |               304 B |
+|                    SerializeMobilePrivilegeWithJilSerializer |    535.4 ns |   1.1121 ns |   1.0403 ns |      0.2356 |      0.0010 |           - |              1488 B |
+|                SerializeMobilePrivilegeWithJsonNetSerializer |  1,514.9 ns |   3.0135 ns |   2.8188 ns |      0.2975 |           - |           - |              1888 B |
+|               SerializeMobilePrivilegeWithSpanJsonSerializer |    308.5 ns |   0.6094 ns |   0.5700 ns |      0.0772 |           - |           - |               488 B |
+|           SerializeMobilePrivilegeWithSpanJsonUtf8Serializer |    380.1 ns |   0.2293 ns |   0.1790 ns |      0.0429 |           - |           - |               272 B |
+|               SerializeMobilePrivilegeWithUtf8JsonSerializer |    368.1 ns |   0.3668 ns |   0.3063 ns |      0.0429 |           - |           - |               272 B |
+|                     SerializeMobileQuestionWithJilSerializer |    694.6 ns |   1.2423 ns |   1.1620 ns |      0.3452 |      0.0019 |           - |              2176 B |
+|                 SerializeMobileQuestionWithJsonNetSerializer |  2,358.0 ns |   3.1548 ns |   2.7967 ns |      0.4578 |           - |           - |              2896 B |
+|                SerializeMobileQuestionWithSpanJsonSerializer |    442.9 ns |   0.9348 ns |   0.8744 ns |      0.0987 |           - |           - |               624 B |
+|            SerializeMobileQuestionWithSpanJsonUtf8Serializer |    459.4 ns |   0.7142 ns |   0.6681 ns |      0.0529 |           - |           - |               336 B |
+|                SerializeMobileQuestionWithUtf8JsonSerializer |    530.7 ns |   0.2840 ns |   0.2518 ns |      0.0515 |           - |           - |               328 B |
+|                    SerializeMobileRepChangeWithJilSerializer |    445.1 ns |   0.1497 ns |   0.1250 ns |      0.2055 |      0.0005 |           - |              1296 B |
+|                SerializeMobileRepChangeWithJsonNetSerializer |  1,228.3 ns |   5.6607 ns |   5.2950 ns |      0.2632 |           - |           - |              1664 B |
+|               SerializeMobileRepChangeWithSpanJsonSerializer |    260.1 ns |   0.4926 ns |   0.4608 ns |      0.0467 |           - |           - |               296 B |
+|           SerializeMobileRepChangeWithSpanJsonUtf8Serializer |    277.5 ns |   0.4015 ns |   0.3559 ns |      0.0262 |           - |           - |               168 B |
+|               SerializeMobileRepChangeWithUtf8JsonSerializer |    285.8 ns |   0.6965 ns |   0.5816 ns |      0.0262 |           - |           - |               168 B |
+|                 SerializeMobileUpdateNoticeWithJilSerializer |    278.8 ns |   0.0652 ns |   0.0509 ns |      0.1163 |           - |           - |               736 B |
+|             SerializeMobileUpdateNoticeWithJsonNetSerializer |    685.9 ns |   3.2814 ns |   2.9089 ns |      0.2394 |           - |           - |              1512 B |
+|            SerializeMobileUpdateNoticeWithSpanJsonSerializer |    155.2 ns |   0.4619 ns |   0.4321 ns |      0.0303 |           - |           - |               192 B |
+|        SerializeMobileUpdateNoticeWithSpanJsonUtf8Serializer |    174.5 ns |   0.1262 ns |   0.1118 ns |      0.0188 |           - |           - |               120 B |
+|            SerializeMobileUpdateNoticeWithUtf8JsonSerializer |    141.1 ns |   0.0694 ns |   0.0542 ns |      0.0176 |           - |           - |               112 B |
+|                        SerializeNetworkUserWithJilSerializer |    836.8 ns |   0.2798 ns |   0.2184 ns |      0.3624 |      0.0019 |           - |              2288 B |
+|                    SerializeNetworkUserWithJsonNetSerializer |  2,861.1 ns |   9.7037 ns |   9.0768 ns |      0.4768 |           - |           - |              3016 B |
+|                   SerializeNetworkUserWithSpanJsonSerializer |    566.1 ns |   0.3918 ns |   0.3272 ns |      0.1202 |           - |           - |               760 B |
+|               SerializeNetworkUserWithSpanJsonUtf8Serializer |    526.3 ns |   0.7203 ns |   0.6385 ns |      0.0601 |           - |           - |               384 B |
+|                   SerializeNetworkUserWithUtf8JsonSerializer |    865.9 ns |   6.2642 ns |   5.8596 ns |      0.0610 |           - |           - |               392 B |
+|                             SerializeNoticeWithJilSerializer |    338.1 ns |   0.4432 ns |   0.3701 ns |      0.1330 |           - |           - |               840 B |
+|                         SerializeNoticeWithJsonNetSerializer |    885.7 ns |   2.2061 ns |   2.0636 ns |      0.2441 |      0.0010 |           - |              1544 B |
+|                        SerializeNoticeWithSpanJsonSerializer |    195.2 ns |   0.2040 ns |   0.1809 ns |      0.0341 |           - |           - |               216 B |
+|                    SerializeNoticeWithSpanJsonUtf8Serializer |    206.4 ns |   0.3502 ns |   0.3276 ns |      0.0188 |           - |           - |               120 B |
+|                        SerializeNoticeWithUtf8JsonSerializer |    285.0 ns |   0.1935 ns |   0.1616 ns |      0.0186 |           - |           - |               120 B |
+|                       SerializeNotificationWithJilSerializer |  2,061.1 ns |   1.1962 ns |   0.9339 ns |      0.6790 |      0.0076 |           - |              4304 B |
+|                   SerializeNotificationWithJsonNetSerializer |  6,093.6 ns |  36.4158 ns |  34.0633 ns |      0.8011 |      0.0076 |           - |              5080 B |
+|                  SerializeNotificationWithSpanJsonSerializer |  1,274.2 ns |   4.0704 ns |   3.6083 ns |      0.2670 |           - |           - |              1696 B |
+|              SerializeNotificationWithSpanJsonUtf8Serializer |  1,502.2 ns |   4.0226 ns |   3.7627 ns |      0.1431 |           - |           - |               912 B |
+|                  SerializeNotificationWithUtf8JsonSerializer |  1,784.8 ns |   2.9563 ns |   2.4686 ns |      0.1411 |           - |           - |               904 B |
+|                   SerializeOriginalQuestionWithJilSerializer |    287.9 ns |   0.7974 ns |   0.7459 ns |      0.1383 |           - |           - |               872 B |
+|               SerializeOriginalQuestionWithJsonNetSerializer |    884.5 ns |   2.7587 ns |   2.5805 ns |      0.2537 |           - |           - |              1600 B |
+|              SerializeOriginalQuestionWithSpanJsonSerializer |    182.0 ns |   0.2189 ns |   0.1709 ns |      0.0367 |           - |           - |               232 B |
+|          SerializeOriginalQuestionWithSpanJsonUtf8Serializer |    178.1 ns |   0.3757 ns |   0.3137 ns |      0.0200 |           - |           - |               128 B |
+|              SerializeOriginalQuestionWithUtf8JsonSerializer |    195.3 ns |   0.1797 ns |   0.1593 ns |      0.0200 |           - |           - |               128 B |
+|                               SerializePostWithJilSerializer |  3,503.3 ns |   6.4617 ns |   6.0443 ns |      1.3466 |      0.0343 |           - |              8488 B |
+|                           SerializePostWithJsonNetSerializer | 13,888.7 ns |  36.0812 ns |  33.7504 ns |      1.5259 |      0.0305 |           - |              9696 B |
+|                          SerializePostWithSpanJsonSerializer |  2,329.9 ns |   5.3003 ns |   4.6986 ns |      0.5302 |      0.0038 |           - |              3360 B |
+|                      SerializePostWithSpanJsonUtf8Serializer |  2,373.5 ns |   4.2327 ns |   3.5345 ns |      0.2747 |           - |           - |              1752 B |
+|                          SerializePostWithUtf8JsonSerializer |  3,534.5 ns |   6.8970 ns |   6.1140 ns |      0.2747 |           - |           - |              1744 B |
+|                          SerializePrivilegeWithJilSerializer |    283.1 ns |   0.1312 ns |   0.1024 ns |      0.1316 |           - |           - |               832 B |
+|                      SerializePrivilegeWithJsonNetSerializer |    716.5 ns |   1.6661 ns |   1.5584 ns |      0.2394 |           - |           - |              1512 B |
+|                     SerializePrivilegeWithSpanJsonSerializer |    150.3 ns |   0.0703 ns |   0.0548 ns |      0.0303 |           - |           - |               192 B |
+|                 SerializePrivilegeWithSpanJsonUtf8Serializer |    182.8 ns |   0.1861 ns |   0.1554 ns |      0.0176 |           - |           - |               112 B |
+|                     SerializePrivilegeWithUtf8JsonSerializer |    180.5 ns |   0.0924 ns |   0.0772 ns |      0.0188 |           - |           - |               120 B |
+|                   SerializeQuestionTimelineWithJilSerializer |  1,501.5 ns |   3.7776 ns |   3.1545 ns |      0.6866 |      0.0095 |           - |              4336 B |
+|               SerializeQuestionTimelineWithJsonNetSerializer |  5,796.0 ns |  15.2729 ns |  14.2863 ns |      0.7935 |      0.0076 |           - |              5048 B |
+|              SerializeQuestionTimelineWithSpanJsonSerializer |  1,029.5 ns |   1.1358 ns |   0.9484 ns |      0.2365 |           - |           - |              1496 B |
+|          SerializeQuestionTimelineWithSpanJsonUtf8Serializer |  1,011.4 ns |   1.3474 ns |   1.1251 ns |      0.1221 |           - |           - |               776 B |
+|              SerializeQuestionTimelineWithUtf8JsonSerializer |  1,519.5 ns |   1.9654 ns |   1.8385 ns |      0.1221 |           - |           - |               784 B |
+|                           SerializeQuestionWithJilSerializer | 15,161.1 ns |   9.2932 ns |   7.2555 ns |      4.8523 |      0.3967 |           - |             30664 B |
+|                       SerializeQuestionWithJsonNetSerializer | 51,825.6 ns |  84.8673 ns |  75.2326 ns |      5.3101 |      0.4272 |           - |             33712 B |
+|                      SerializeQuestionWithSpanJsonSerializer |  9,417.7 ns |  31.1439 ns |  29.1320 ns |      1.9531 |      0.0763 |           - |             12344 B |
+|                  SerializeQuestionWithSpanJsonUtf8Serializer | 10,086.4 ns |  29.7548 ns |  27.8327 ns |      1.0071 |      0.0153 |           - |              6408 B |
+|                      SerializeQuestionWithUtf8JsonSerializer | 13,959.9 ns |  32.2344 ns |  30.1520 ns |      1.0071 |      0.0153 |           - |              6416 B |
+|                        SerializeRelatedSiteWithJilSerializer |    336.6 ns |   0.2240 ns |   0.1749 ns |      0.1354 |           - |           - |               856 B |
+|                    SerializeRelatedSiteWithJsonNetSerializer |    803.0 ns |   2.0464 ns |   1.9142 ns |      0.2403 |           - |           - |              1520 B |
+|                   SerializeRelatedSiteWithSpanJsonSerializer |    179.9 ns |   0.2564 ns |   0.2273 ns |      0.0329 |           - |           - |               208 B |
+|               SerializeRelatedSiteWithSpanJsonUtf8Serializer |    222.7 ns |   0.0782 ns |   0.0611 ns |      0.0200 |           - |           - |               128 B |
+|                   SerializeRelatedSiteWithUtf8JsonSerializer |    203.8 ns |   0.3910 ns |   0.3657 ns |      0.0200 |           - |           - |               128 B |
+|                  SerializeReputationHistoryWithJilSerializer |    390.2 ns |   0.2886 ns |   0.2410 ns |      0.2069 |      0.0005 |           - |              1304 B |
+|              SerializeReputationHistoryWithJsonNetSerializer |  1,139.6 ns |   2.2262 ns |   1.9735 ns |      0.2728 |           - |           - |              1728 B |
+|             SerializeReputationHistoryWithSpanJsonSerializer |    259.3 ns |   0.1455 ns |   0.1215 ns |      0.0529 |           - |           - |               336 B |
+|         SerializeReputationHistoryWithSpanJsonUtf8Serializer |    209.1 ns |   0.3910 ns |   0.3658 ns |      0.0291 |           - |           - |               184 B |
+|             SerializeReputationHistoryWithUtf8JsonSerializer |    376.4 ns |   0.1766 ns |   0.1379 ns |      0.0286 |           - |           - |               184 B |
+|                         SerializeReputationWithJilSerializer |    529.7 ns |   2.2019 ns |   2.0596 ns |      0.2251 |      0.0010 |           - |              1424 B |
+|                     SerializeReputationWithJsonNetSerializer |  1,590.3 ns |   1.7951 ns |   1.6791 ns |      0.2861 |           - |           - |              1816 B |
+|                    SerializeReputationWithSpanJsonSerializer |    353.0 ns |   0.6605 ns |   0.5855 ns |      0.0706 |           - |           - |               448 B |
+|                SerializeReputationWithSpanJsonUtf8Serializer |    358.8 ns |   0.2585 ns |   0.2159 ns |      0.0362 |           - |           - |               232 B |
+|                    SerializeReputationWithUtf8JsonSerializer |    527.9 ns |   1.6150 ns |   1.5107 ns |      0.0353 |           - |           - |               224 B |
+|                           SerializeRevisionWithJilSerializer |  1,472.7 ns |   3.1234 ns |   2.7688 ns |      0.6218 |      0.0076 |           - |              3920 B |
+|                       SerializeRevisionWithJsonNetSerializer |  5,290.2 ns |   9.3620 ns |   7.8177 ns |      0.7477 |      0.0076 |           - |              4752 B |
+|                      SerializeRevisionWithSpanJsonSerializer |    928.4 ns |   1.2298 ns |   1.0269 ns |      0.2022 |           - |           - |              1280 B |
+|                  SerializeRevisionWithSpanJsonUtf8Serializer |  1,009.6 ns |   4.4533 ns |   4.1656 ns |      0.1049 |           - |           - |               672 B |
+|                      SerializeRevisionWithUtf8JsonSerializer |  1,319.6 ns |   4.3002 ns |   4.0224 ns |      0.1030 |           - |           - |               664 B |
+|                      SerializeSearchExcerptWithJilSerializer |  2,123.6 ns |   1.5285 ns |   1.1933 ns |      0.7591 |      0.0114 |           - |              4800 B |
+|                  SerializeSearchExcerptWithJsonNetSerializer |  7,854.2 ns |  30.3870 ns |  28.4240 ns |      0.8850 |           - |           - |              5680 B |
+|                 SerializeSearchExcerptWithSpanJsonSerializer |  1,438.8 ns |   2.3184 ns |   2.1687 ns |      0.3128 |      0.0019 |           - |              1976 B |
+|             SerializeSearchExcerptWithSpanJsonUtf8Serializer |  1,394.7 ns |   0.5334 ns |   0.4454 ns |      0.1602 |           - |           - |              1024 B |
+|                 SerializeSearchExcerptWithUtf8JsonSerializer |  2,255.8 ns |   1.6385 ns |   1.3683 ns |      0.1602 |           - |           - |              1032 B |
+|                        SerializeShallowUserWithJilSerializer |    578.0 ns |   1.9825 ns |   1.7574 ns |      0.2346 |      0.0010 |           - |              1480 B |
+|                    SerializeShallowUserWithJsonNetSerializer |  2,184.8 ns |   3.7587 ns |   3.3320 ns |      0.3319 |           - |           - |              2120 B |
+|                   SerializeShallowUserWithSpanJsonSerializer |    392.4 ns |   3.3417 ns |   2.7905 ns |      0.0811 |           - |           - |               512 B |
+|               SerializeShallowUserWithSpanJsonUtf8Serializer |    392.2 ns |   1.0893 ns |   0.9656 ns |      0.0439 |           - |           - |               280 B |
+|                   SerializeShallowUserWithUtf8JsonSerializer |    496.0 ns |   0.1654 ns |   0.1381 ns |      0.0420 |           - |           - |               272 B |
+|                               SerializeSiteWithJilSerializer |  1,751.8 ns |   3.5477 ns |   3.1449 ns |      0.6371 |      0.0076 |           - |              4024 B |
+|                           SerializeSiteWithJsonNetSerializer |  4,894.6 ns |  13.5092 ns |  12.6365 ns |      0.7401 |      0.0076 |           - |              4720 B |
+|                          SerializeSiteWithSpanJsonSerializer |  1,035.4 ns |   4.5436 ns |   4.0277 ns |      0.2193 |           - |           - |              1392 B |
+|                      SerializeSiteWithSpanJsonUtf8Serializer |  1,288.2 ns |   3.4471 ns |   3.2244 ns |      0.1163 |           - |           - |               744 B |
+|                          SerializeSiteWithUtf8JsonSerializer |  1,436.4 ns |   4.9869 ns |   4.6647 ns |      0.1183 |           - |           - |               752 B |
+|                            SerializeStylingWithJilSerializer |    291.5 ns |   0.3315 ns |   0.2938 ns |      0.1202 |           - |           - |               760 B |
+|                        SerializeStylingWithJsonNetSerializer |    615.0 ns |   6.7427 ns |   6.3071 ns |      0.2394 |           - |           - |              1512 B |
+|                       SerializeStylingWithSpanJsonSerializer |    147.1 ns |   0.0613 ns |   0.0479 ns |      0.0341 |           - |           - |               216 B |
+|                   SerializeStylingWithSpanJsonUtf8Serializer |    213.4 ns |   0.3308 ns |   0.3095 ns |      0.0215 |           - |           - |               136 B |
+|                       SerializeStylingWithUtf8JsonSerializer |    152.6 ns |   0.1428 ns |   0.1192 ns |      0.0215 |           - |           - |               136 B |
+|                      SerializeSuggestedEditWithJilSerializer |  1,359.6 ns |   2.6069 ns |   2.3110 ns |      0.5951 |      0.0057 |           - |              3752 B |
+|                  SerializeSuggestedEditWithJsonNetSerializer |  4,482.9 ns |  16.8013 ns |  15.7160 ns |      0.7172 |      0.0076 |           - |              4544 B |
+|                 SerializeSuggestedEditWithSpanJsonSerializer |    833.6 ns |   0.8205 ns |   0.6406 ns |      0.1793 |           - |           - |              1136 B |
+|             SerializeSuggestedEditWithSpanJsonUtf8Serializer |    893.6 ns |   0.5608 ns |   0.4972 ns |      0.0935 |           - |           - |               592 B |
+|                 SerializeSuggestedEditWithUtf8JsonSerializer |  1,360.5 ns |   3.2901 ns |   2.9165 ns |      0.0896 |           - |           - |               576 B |
+|                           SerializeTagScoreWithJilSerializer |    702.9 ns |   0.9605 ns |   0.8515 ns |      0.3433 |      0.0019 |           - |              2168 B |
+|                       SerializeTagScoreWithJsonNetSerializer |  2,782.7 ns |   4.6927 ns |   4.3895 ns |      0.4501 |           - |           - |              2848 B |
+|                      SerializeTagScoreWithSpanJsonSerializer |    471.5 ns |   0.6028 ns |   0.5639 ns |      0.1001 |           - |           - |               632 B |
+|                  SerializeTagScoreWithSpanJsonUtf8Serializer |    494.0 ns |   0.1875 ns |   0.1566 ns |      0.0515 |           - |           - |               328 B |
+|                      SerializeTagScoreWithUtf8JsonSerializer |    603.4 ns |   0.6075 ns |   0.5385 ns |      0.0515 |           - |           - |               328 B |
+|                         SerializeTagSynonymWithJilSerializer |    525.1 ns |   0.3551 ns |   0.2966 ns |      0.2060 |           - |           - |              1304 B |
+|                     SerializeTagSynonymWithJsonNetSerializer |  1,207.4 ns |   2.0454 ns |   1.8132 ns |      0.2689 |           - |           - |              1704 B |
+|                    SerializeTagSynonymWithSpanJsonSerializer |    294.4 ns |   0.1589 ns |   0.1327 ns |      0.0553 |           - |           - |               352 B |
+|                SerializeTagSynonymWithSpanJsonUtf8Serializer |    318.7 ns |   0.7677 ns |   0.7181 ns |      0.0324 |           - |           - |               208 B |
+|                    SerializeTagSynonymWithUtf8JsonSerializer |    470.8 ns |   0.1171 ns |   0.0978 ns |      0.0300 |           - |           - |               192 B |
+|                            SerializeTagWikiWithJilSerializer |  1,534.9 ns |   3.5940 ns |   3.1859 ns |      0.6714 |      0.0076 |           - |              4240 B |
+|                        SerializeTagWikiWithJsonNetSerializer |  5,461.4 ns |  11.6309 ns |  10.3105 ns |      0.7706 |      0.0076 |           - |              4872 B |
+|                       SerializeTagWikiWithSpanJsonSerializer |    941.0 ns |   1.5702 ns |   1.4688 ns |      0.2241 |      0.0010 |           - |              1416 B |
+|                   SerializeTagWikiWithSpanJsonUtf8Serializer |  1,023.0 ns |   0.5933 ns |   0.4954 ns |      0.1183 |           - |           - |               752 B |
+|                       SerializeTagWikiWithUtf8JsonSerializer |  1,459.4 ns |   0.6947 ns |   0.5424 ns |      0.1163 |           - |           - |               744 B |
+|                                SerializeTagWithJilSerializer |    536.9 ns |   0.7493 ns |   0.6643 ns |      0.2193 |      0.0010 |           - |              1384 B |
+|                            SerializeTagWithJsonNetSerializer |  1,802.7 ns |   2.0672 ns |   1.9337 ns |      0.3242 |           - |           - |              2056 B |
+|                           SerializeTagWithSpanJsonSerializer |    297.7 ns |   0.1037 ns |   0.0809 ns |      0.0644 |           - |           - |               408 B |
+|                       SerializeTagWithSpanJsonUtf8Serializer |    313.9 ns |   0.4851 ns |   0.4538 ns |      0.0353 |           - |           - |               224 B |
+|                           SerializeTagWithUtf8JsonSerializer |    463.1 ns |   0.1570 ns |   0.1225 ns |      0.0353 |           - |           - |               224 B |
+|                             SerializeTopTagWithJilSerializer |    377.4 ns |   0.9277 ns |   0.8678 ns |      0.2069 |      0.0005 |           - |              1304 B |
+|                         SerializeTopTagWithJsonNetSerializer |  1,217.1 ns |   1.2530 ns |   1.0463 ns |      0.2747 |           - |           - |              1744 B |
+|                        SerializeTopTagWithSpanJsonSerializer |    242.9 ns |   0.0968 ns |   0.0858 ns |      0.0529 |           - |           - |               336 B |
+|                    SerializeTopTagWithSpanJsonUtf8Serializer |    232.4 ns |   0.3727 ns |   0.3486 ns |      0.0291 |           - |           - |               184 B |
+|                        SerializeTopTagWithUtf8JsonSerializer |    283.4 ns |   0.5843 ns |   0.5466 ns |      0.0277 |           - |           - |               176 B |
+|                       SerializeUserTimelineWithJilSerializer |    688.3 ns |   0.4417 ns |   0.3688 ns |      0.3347 |      0.0019 |           - |              2112 B |
+|                   SerializeUserTimelineWithJsonNetSerializer |  2,070.6 ns |  17.6851 ns |  13.8074 ns |      0.3166 |           - |           - |              2016 B |
+|                  SerializeUserTimelineWithSpanJsonSerializer |    474.4 ns |   0.6035 ns |   0.5646 ns |      0.0925 |           - |           - |               584 B |
+|              SerializeUserTimelineWithSpanJsonUtf8Serializer |    450.1 ns |   0.4933 ns |   0.4373 ns |      0.0477 |           - |           - |               304 B |
+|                  SerializeUserTimelineWithUtf8JsonSerializer |    665.2 ns |   2.2217 ns |   2.0782 ns |      0.0486 |           - |           - |               312 B |
+|                               SerializeUserWithJilSerializer |  1,819.0 ns |   4.4438 ns |   4.1567 ns |      0.6981 |      0.0095 |           - |              4400 B |
+|                           SerializeUserWithJsonNetSerializer |  5,900.4 ns |  12.1831 ns |  11.3961 ns |      0.8545 |      0.0076 |           - |              5440 B |
+|                          SerializeUserWithSpanJsonSerializer |  1,286.1 ns |   2.4171 ns |   2.2610 ns |      0.2823 |           - |           - |              1792 B |
+|                      SerializeUserWithSpanJsonUtf8Serializer |  1,262.5 ns |   1.7391 ns |   1.5417 ns |      0.1450 |           - |           - |               928 B |
+|                          SerializeUserWithUtf8JsonSerializer |  1,781.4 ns |   2.6898 ns |   2.5160 ns |      0.1450 |           - |           - |               920 B |
+|                    SerializeWritePermissionWithJilSerializer |    375.2 ns |   0.1569 ns |   0.1225 ns |      0.2117 |      0.0005 |           - |              1336 B |
+|                SerializeWritePermissionWithJsonNetSerializer |  1,413.7 ns |   2.6363 ns |   2.4660 ns |      0.2861 |           - |           - |              1816 B |
+|               SerializeWritePermissionWithSpanJsonSerializer |    232.4 ns |   0.3236 ns |   0.3027 ns |      0.0582 |           - |           - |               368 B |
+|           SerializeWritePermissionWithSpanJsonUtf8Serializer |    213.6 ns |   0.2833 ns |   0.2512 ns |      0.0315 |           - |           - |               200 B |
+|               SerializeWritePermissionWithUtf8JsonSerializer |    290.8 ns |   0.2572 ns |   0.2147 ns |      0.0315 |           - |           - |               200 B |
